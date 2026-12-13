@@ -39,7 +39,7 @@ For closure, deliver both approved tickets as Ishan in dependency order. Switch 
 
 Evidence must match the case before it can support resolution. The sandbox checks the reported team and date for collection records and historical duplicates, and checks the time of a dialer denial against its log. A PRD baseline quotes the reported current measurement and identifies its source. If no supported baseline is available, the draft labels it unknown.
 
-[Watch the captioned walkthrough of all five scenarios](docs/credresolve-demo.mp4). The recording uses the offline engine and synthetic records. It follows the dashboard case through requester sign-off and shows both failed attempts before the engineering handoff.
+[Watch the narrated and captioned walkthrough of all five scenarios](docs/credresolve-demo.mp4). The recording uses the offline engine and synthetic records. It follows the dashboard case through requester sign-off and shows both failed attempts before the engineering handoff.
 
 ### Draft pull request
 
