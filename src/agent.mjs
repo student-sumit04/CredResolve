@@ -30,6 +30,12 @@ function finishDecision(item, action) {
   const reason = boundedText(action.reason, 1200);
   check(outcomes.includes(action.outcome), 400, 'Invalid decision outcome.');
   const connected = item.evidence.filter(row => ids.includes(row.id));
+  const collection = connected.find(row => row.tool === 'collect' && row.data.reconciliation?.discrepancy);
+  const attempt = item.evidence.findLast(row => row.tool === 'candidate');
+  if (action.classification === 'bug' && action.outcome === 'escalate' && collection) {
+    check(attempt && !attempt.data.faultInjected, 400,
+      'Run an isolated candidate on the reproduced discrepancy. If the applied candidate was incomplete, validate one revised candidate.');
+  }
   const dialing = connected.find(row => row.tool === 'dialer');
   if (dialing) {
     const expectedClass = dialing.data.outcome === 'suspected_bug' ? 'bug' : 'operational';
@@ -102,7 +108,8 @@ function executeTool(item, action, history) {
   }
   const began = performance.now();
   const result = sandboxTool(name, args, {
-    ...item.fixture, forceIncomplete: item.fixture.forceIncomplete && candidates.length === 0
+    ...item.fixture, forceIncomplete: item.fixture.forceIncomplete && candidates.length === 0,
+    missingPaymentId: name === 'candidate' && item.fixture.missingPaymentId
   });
   if (name === 'knowledge') {
     addHistoricalMatches(result.data, history, item);

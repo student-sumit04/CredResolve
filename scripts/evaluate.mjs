@@ -313,6 +313,8 @@ export const evaluationScenarios = [
       check('correctNextActions', () => assert.equal(result.status, 'escalated'));
       assert.match(JSON.stringify(result.owner), /engineer/i);
       assertGrounded(result);
+      assert.ok(result.evidence.some(({ data }) => data.reconciliation?.expectedTotal === 800),
+        'Reproduce the known discrepancy before introducing invalid data in candidate validation.');
       const tests = readCandidates(result);
       assert.equal(tests.length, 2, 'Expected one failed attempt and a bounded revision');
       assert.ok(tests.every(({ passed }) => passed === false));
