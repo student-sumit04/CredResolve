@@ -14,6 +14,8 @@ import { reviewScopeMatches } from './case-facts.mjs';
 const staticFiles = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
+  '/resolve.svg': ['resolve.svg', 'image/svg+xml'],
+  '/coast.svg': ['coast.svg', 'image/svg+xml'],
   '/style.css': ['style.css', 'text/css; charset=utf-8']
 };
 const actorList = actors.map(({ id, name, role }) => ({ id, name, role }));
@@ -102,7 +104,7 @@ export function createApp(options = {}) {
     if (pathname === '/api/cases' && method === 'GET') {
       const cases = store.list(actor).map(item => ({
         id: item.id, title: item.title, status: item.status, classification: item.classification,
-        owner: item.owner, nextAction: item.nextAction, updatedAt: item.updatedAt
+        owner: item.owner, nextAction: item.nextAction, updatedAt: item.updatedAt, prdVersion: item.prd?.version
       }));
       return json(response, 200, { cases });
     }

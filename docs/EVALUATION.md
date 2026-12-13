@@ -11,6 +11,14 @@ npm run evaluate -- --mode offline --out docs/evaluation-results.json
 
 The second command prints a summary and writes observed response states, evidence, inputs, assertion results, timings and model call counts to JSON. It exits with status 1 if any selected case fails. The report is generated from the run. Date, IDs and timings can differ on another machine.
 
+## Browser checks for the redesigned workspace
+
+On 13 December 2026, all five scenarios passed in the same Chromium session using live Codex and a temporary in-memory database. The browser checks exercised linked evidence, patch review and closure, attributed PRD baselines, conflict resolution, the three calling-policy variants and the engineering escalation. The case conversation used the same dialogs and role selector as the demo. The script also checks narrower layouts, search and tenant switching.
+
+An earlier run escalated a failed repair without a final classification. The browser test now requires a bug classification, valid evidence IDs and two failed candidates before it reports success for scenario 5. The UI flags interrupted runs in Overview and retains the activity history. Model responses can vary. The captioned video uses the offline engine.
+
+Run `node scripts/check-ui.mjs` for the offline browser suite, including a simulated connection interruption and retry. Add `--live` for the live scenarios. The [README](../README.md) lists the optional browser tooling.
+
 ## Recorded offline results
 
 On 13 December 2026, Node.js 24.20.0 on macOS arm64 passed **5/5 mandatory scenarios and 15/15 total scenarios**. Case durations were 6–42 ms and include local setup and HTTP work. This is a single local run. [Observed offline results](evaluation-results.json)

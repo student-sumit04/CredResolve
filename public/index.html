@@ -6,79 +6,121 @@
   <meta name="color-scheme" content="light">
   <title>Resolve · Operations workspace</title>
   <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/resolve.svg" type="image/svg+xml">
   <script src="/app.js" type="module"></script>
 </head>
 <body>
   <a class="skip" href="#case-panel">Skip to case</a>
+  <aside class="sidebar" id="inbox" aria-label="Case inbox">
+    <div class="brand-row">
+      <a class="brand" href="/" aria-label="Resolve home">
+        <img src="/resolve.svg" width="34" height="34" alt="">Resolve
+      </a>
+      <button class="icon-button" id="close-inbox" aria-label="Close inbox" data-icon="close"></button>
+    </div>
+    <button id="new-case" type="button" class="primary" aria-keyshortcuts="Alt+N">
+      <span data-icon="plus"></span>New case<kbd aria-hidden="true" id="new-shortcut">Alt N</kbd>
+    </button>
+    <label class="search" for="query">
+      <span data-icon="search"></span>
+      <input id="query" type="search" placeholder="Search cases" aria-label="Search cases" aria-keyshortcuts="/">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <nav class="filter-tabs" aria-label="Filter cases">
+      <button id="show-all" type="button" aria-pressed="true"><span data-icon="inbox"></span>All cases<span class="count"></span></button>
+      <button id="show-pending" type="button" aria-pressed="false"><span data-icon="clock"></span>Needs action<span class="count"></span></button>
+      <button id="show-closed" type="button" aria-pressed="false"><span data-icon="check"></span>Closed<span class="count"></span></button>
+    </nav>
+    <div class="history">
+      <h2 id="list-title">Recent cases</h2>
+      <div id="case-list" class="case-list"></div>
+    </div>
+    <div class="sidebar-footer">
+      <button id="open-scenarios" hidden><span data-icon="grid"></span>Demo scenarios</button>
+      <button id="settings-shortcut" hidden><span data-icon="settings"></span>Sandbox settings</button>
+      <button id="guide"><span data-icon="book"></span>Demo guide</button>
+      <span class="sandbox-label"><span data-icon="shield"></span>Synthetic data only</span>
+    </div>
+  </aside>
+  <button id="scrim" aria-label="Dismiss inbox" tabindex="-1"></button>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Resolve home">
-      <span class="brand-mark" aria-hidden="true"><span></span></span>
-      <span>Resolve</span>
-    </a>
-    <span class="top-divider" aria-hidden="true"></span>
-    <span class="workspace-label">Operations workspace</span>
+    <button id="toggle-inbox" class="icon-button" aria-controls="inbox" aria-label="Toggle inbox" data-icon="panel"></button>
+    <a class="workspace-label" href="/">Operations</a>
+    <span class="crumb-arrow" data-icon="right"></span>
+    <span id="crumb">New case</span>
     <div class="top-actions">
       <span class="mode" id="model-mode">Connecting</span>
       <div class="role-control">
-        <label for="role" class="sr-only">Demo identity</label>
+        <span class="avatar" id="profile-avatar" aria-hidden="true"></span>
+        <div class="profile"><strong id="profile-name"></strong><span id="profile-role"></span></div>
+        <span data-icon="down"></span>
+        <label for="role" class="sr-only">Switch demo identity</label>
         <select id="role" disabled><option>Connecting…</option></select>
       </div>
     </div>
   </header>
   <main class="workspace">
-    <aside class="sidebar" aria-label="Case inbox">
-      <div class="sidebar-heading">
-        <h2>Inbox</h2>
-        <button id="new-case" type="button" class="primary"><span class="plus-icon" aria-hidden="true"></span>New case</button>
-      </div>
-      <div class="case-filter">
-        <div class="filter-tabs" role="group" aria-label="Filter cases">
-          <button id="show-all" type="button" aria-pressed="true">All cases</button>
-          <button id="show-pending" type="button" aria-pressed="false">Needs action</button>
-        </div>
-        <div id="case-list" class="case-list"></div>
-      </div>
-      <details class="demo-kit" open>
-        <summary>Demo scenarios</summary>
-        <div id="demo-controls"></div>
-      </details>
-      <p class="sandbox-label"><span aria-hidden="true"></span> Synthetic data · Demo workspace</p>
-    </aside>
-    <section id="case-panel" class="case-panel" aria-labelledby="case-title" aria-busy="true" tabindex="-1">
+    <section id="case-panel" class="case-panel intake-panel" aria-labelledby="case-title" aria-busy="true" tabindex="-1">
       <header class="case-heading">
-        <div class="case-meta" id="case-meta">Intake</div>
-        <h1 id="case-title">Report an operations issue</h1>
-        <p id="case-description">Describe what happened, who it affects, or what you would like to improve.</p>
-        <div class="intake-art" aria-hidden="true">
-          <span class="art-orbit orbit-outer"></span>
-          <span class="art-orbit orbit-inner"></span>
-          <span class="art-link link-left"></span>
-          <span class="art-link link-right"></span>
-          <span class="art-node node-left"></span>
-          <span class="art-node node-right"></span>
-          <span class="art-node node-bottom"></span>
-          <span class="art-center"><span class="check-icon"></span></span>
-        </div>
+        <div class="case-meta" id="case-meta">Operations workspace</div>
+        <h1 id="case-title">What needs resolving?</h1>
+        <p id="case-description">Report an issue or request a change. Resolve will investigate and suggest next steps.</p>
+        <button class="secondary" id="show-details" aria-controls="inspector" hidden>Case details</button>
       </header>
       <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
-      <div id="conversation" class="conversation" aria-label="Conversation"></div>
+      <div id="conversation" class="conversation" aria-label="Conversation" hidden></div>
       <form id="composer" class="composer">
-        <label for="message" id="message-label">Problem description</label>
+        <label for="message" id="message-label" class="sr-only">Problem description</label>
         <textarea id="message" name="message" maxlength="2200" rows="3"
-          placeholder="Describe the problem in your own words…" required></textarea>
+          placeholder="Describe what happened, who’s affected, or what you’d like to change…" required></textarea>
         <div class="composer-footer">
-          <small><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> to send</small>
-          <button id="send" type="submit" class="primary">Start investigation <span aria-hidden="true">↗</span></button>
+          <button type="button" id="settings" class="text-button"><span data-icon="settings"></span>Sandbox settings<span class="count" hidden></span></button>
+          <button type="button" id="case-examples" class="text-button" hidden><span data-icon="grid"></span>Scenarios</button>
+          <small id="send-hint" aria-hidden="true"></small>
+          <button id="send" type="submit" class="primary">Start investigation</button>
         </div>
       </form>
-    </section>
-    <aside id="inspector" class="inspector" aria-labelledby="inspector-title">
-      <div class="inspector-heading">
-        <span class="inspector-icon" aria-hidden="true"></span>
-        <h2 id="inspector-title" tabindex="-1">Case details</h2>
+      <div id="closed" hidden><span data-icon="check"></span>The requester confirmed the resolution.</div>
+      <div id="intake-examples">
+        <section id="scenarios" aria-labelledby="scenarios-heading">
+          <div class="section-heading">
+            <h2 id="scenarios-heading">Demo scenarios</h2>
+            <span>Choose a scenario to prefill your request</span>
+            <button id="close-scenarios" class="icon-button" data-icon="close" aria-label="Close scenarios"></button>
+          </div>
+          <div id="demo-controls"></div>
+        </section>
       </div>
-      <div id="inspection-content" class="inspection-content"></div>
+    </section>
+    <aside id="inspector" class="inspector" aria-labelledby="inspector-title" hidden>
+      <div class="inspector-heading">
+        <h2 id="inspector-title" tabindex="-1">Case details</h2>
+        <button class="icon-button" id="hide-details" aria-label="Back to conversation" data-icon="close"></button>
+      </div>
+      <nav id="views" aria-label="Case details">
+        <button id="overview-tab" aria-pressed="true" aria-controls="overview">Overview</button>
+        <button id="evidence-tab" aria-pressed="false" aria-controls="evidence">Evidence <span class="count"></span></button>
+        <button id="activity-tab" aria-pressed="false" aria-controls="activity">Activity</button>
+      </nav>
+      <div id="inspection-content" class="inspection-content">
+        <div id="overview"></div>
+        <div id="evidence" hidden></div>
+        <div id="activity" hidden></div>
+      </div>
     </aside>
   </main>
+  <dialog id="scenario-dialog" class="dialog" aria-labelledby="scenarios-heading"></dialog>
+  <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-title">
+    <div class="section-heading">
+      <h2 id="settings-title">Sandbox settings</h2>
+      <button class="icon-button" data-icon="close" aria-label="Close settings"></button>
+    </div>
+    <p class="muted">These settings apply to new cases. Existing cases keep their original data.</p>
+    <div id="fixture-options"></div>
+    <div class="dialog-actions">
+      <button class="neutral" id="reset-settings">Reset defaults</button>
+      <button class="primary" id="save-settings">Done</button>
+    </div>
+  </dialog>
 </body>
 </html>

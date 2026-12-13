@@ -9,7 +9,7 @@ import { exportDemoMp4 } from './record-demo.media.mjs';
 
 const OUTPUT = resolve(process.argv[2] ?? 'docs/credresolve-demo.mp4');
 assert.match(OUTPUT, /\.(mp4|webm)$/, 'Use an .mp4 or .webm output path.');
-const VIEWPORT = { width: 1440, height: 960 };
+const VIEWPORT = { width: 1440, height: 1120 };
 const DASHBOARD = 'The collection dashboard is showing incorrect numbers.';
 const SCOPE = 'North, 2026-12-12, compared to the payments ledger.';
 const DIALER = 'The system is not allowing agents to call customers after 7 PM. Please fix this.';
@@ -49,22 +49,22 @@ try {
     await page.evaluate(({ chapter, sentence }) => {
       let overlay = document.getElementById('recording-caption');
       if (!overlay) {
-        document.querySelector('main.workspace').style.height = 'calc(100dvh - 154px)';
+        document.body.style.height = 'calc(100dvh - 103px)';
         overlay = document.createElement('div');
         overlay.id = 'recording-caption';
         overlay.setAttribute('aria-hidden', 'true');
         Object.assign(overlay.style, {
           position: 'fixed', zIndex: '9999', pointerEvents: 'none', bottom: '13px', left: '50%',
           transform: 'translateX(-50%)', width: 'min(1000px,95vw)', padding: '12px 20px',
-          borderRadius: '13px', boxSizing: 'border-box', background: '#132a36', color: '#fff',
-          border: '1px solid #34515d', boxShadow: '0 8px 28px #10263055',
+          borderRadius: '13px', boxSizing: 'border-box', background: '#202344', color: '#fff',
+          border: '1px solid #414478', boxShadow: '0 8px 28px #10263055',
           font: '600 17px/1.38 system-ui,sans-serif', display: 'grid', gap: '4px',
         });
         document.body.append(overlay);
       }
       const label = document.createElement('span');
       Object.assign(label.style, {
-        color: '#88dec6', fontSize: '12px', fontWeight: '750', textTransform: 'uppercase', letterSpacing: '0.07em',
+        color: '#bdb9ff', fontSize: '12px', fontWeight: '750', textTransform: 'uppercase', letterSpacing: '0.07em',
       });
       label.textContent = chapter;
       const detail = document.createElement('div');
@@ -98,6 +98,7 @@ try {
   }
 
   async function chooseScenario(label) {
+    if (await page.locator('#case-examples').isVisible()) await page.locator('#case-examples').click();
     await page.locator('#demo-controls').getByRole('button', { name: label }).click();
   }
 
@@ -106,7 +107,7 @@ try {
     await detail.waitFor();
     const isOpen = await detail.evaluate(node => node.parentElement.open);
     if (!isOpen) await detail.click();
-    await detail.scrollIntoViewIfNeeded();
+    await detail.evaluate(node => node.scrollIntoView({ block: 'start' }));
   }
 
   await caption('Resolve · Synthetic data · Offline decision engine',
@@ -121,7 +122,9 @@ try {
   await caption('Scenario 3 · Policy explains the restriction',
     'The policy and configured cutoff both say 7 PM. The attempted call at 7:15 PM was denied as expected.', 4200);
 
+  await page.locator('#settings-shortcut').click();
   await page.getByLabel('Policy cutoff for new cases').selectOption('20');
+  await page.locator('#save-settings').click();
   await chooseScenario(/calling restriction/i);
   const mismatch = await submit(DIALER);
   assert.equal(mismatch.classification, 'operational');
@@ -130,6 +133,9 @@ try {
   await caption('Scenario 3 · Same complaint, different evidence',
     'Policy now allows calls until 8 PM. The 7 PM configuration stays the same, so Resolve routes the mismatch for review.', 5500);
 
+  await page.locator('#settings-shortcut').click();
+  await page.locator('#reset-settings').click();
+  await page.locator('#save-settings').click();
   await caption('Scenario 1 · Ambiguous dashboard discrepancy',
     'The report has no team, date, or comparison source. Resolve asks a contextual follow-up.');
   await chooseScenario(/dashboard numbers/i);
@@ -140,6 +146,7 @@ try {
   const investigated = await submit(SCOPE);
   assert.equal(investigated.classification, 'bug');
   assert.ok(investigated.evidence.some(item => JSON.stringify(item).includes('1300')));
+  await page.locator('#evidence-tab').click();
   await reveal(/collection dashboard and ledger/i);
   await caption('Scenario 1 · Reproduced in the sample application',
     'The dashboard reports ₹1,300. Unique successful payments add up to ₹800. The sandbox exposes the records and calculation.', 5200);
@@ -151,6 +158,7 @@ try {
   const failed = await submit(SCOPE);
   assert.equal(failed.status, 'escalated');
   assert.ok(failed.evidence.some(item => JSON.stringify(item).includes('"passed":false')));
+  await page.locator('#evidence-tab').click();
   await reveal(/candidate failed validation/i);
   await caption('Scenario 5 · Failed assertions and escalation',
     'The retry cannot reconcile a missing payment identity. Resolve assigns engineering an escalation with the failed checks and evidence.', 5500);
@@ -190,7 +198,7 @@ try {
   const approved = await post('/actions', () => page.getByRole('button', { name: `Approve v${resolved.prd.version}`, exact: true }).click());
   assert.equal(approved.prd.approved, true);
   assert.ok(approved.tickets.length > 0);
-  await page.getByRole('heading', { name: /^Engineering tickets/ }).scrollIntoViewIfNeeded();
+  await page.getByRole('heading', { name: /^Engineering tickets/ }).evaluate(node => node.scrollIntoView({ block: 'start' }));
   await caption('Scenario 4 · Resolve, approve, and assign',
     'The designated stakeholder keeps the original requirement, approves the new version, and creates linked engineering tickets.', 4500);
 
