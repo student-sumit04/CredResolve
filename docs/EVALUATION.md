@@ -53,11 +53,11 @@ All five mandatory scenarios passed in focused live runs on 13 December 2026. Du
 
 | Scenario | Passed run | Evidence |
 |---|---:|---|
-| 1. Dashboard defect | 27.0 s | [Live report](evaluation-codex.json) |
-| 2. Productivity PRD | 28.6 s | [Live report](evaluation-codex.json) |
+| 1. Dashboard defect | 27.0 s | [Live report](evaluation-live-initial.json) |
+| 2. Productivity PRD | 28.6 s | [Live report](evaluation-live-initial.json) |
 | 3. Changed calling policy | 41.3 s for three policy cases | [Live report](evaluation-live.json) |
-| 4. Stakeholder conflict | 35.2 s | [Live retry report](evaluation-codex-retry.json) |
-| 5. Failed candidate and escalation | 31.6 s | [Live rerun after correction](evaluation-codex-failed-fix.json) |
+| 4. Stakeholder conflict | 35.2 s | [Live retry report](evaluation-live-stakeholder-retry.json) |
+| 5. Failed candidate and escalation | 31.6 s | [Live rerun after correction](evaluation-live-failed-repair.json) |
 
 The first multi-case live run had provider errors in scenarios 4 and 5. In a subsequent run, the model escalated scenario 5 before testing because the initial ledger itself lacked a payment ID. The final case reproduces the original discrepancy on the complete ledger and introduces the missing ID in a separate validation fixture. The final run observed an incomplete candidate fail, a revised candidate fail its integrity check and engineering escalation with the evidence retained. All attempts remain in the linked reports.
 
