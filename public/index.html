@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Resolve · Operations workspace</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#case-panel">Skip to case</a>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Resolve home">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span>Resolve</span>
+    </a>
+    <span class="top-divider" aria-hidden="true"></span>
+    <span class="workspace-label">Operations workspace</span>
+    <div class="top-actions">
+      <span class="mode" id="model-mode">Connecting</span>
+      <div class="role-control">
+        <label for="role" class="sr-only">Demo identity</label>
+        <select id="role" disabled><option>Connecting…</option></select>
+      </div>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar" aria-label="Case inbox">
+      <div class="sidebar-heading">
+        <span class="eyebrow">Operations</span>
+        <h2>Inbox</h2>
+        <button id="new-case" type="button" class="primary"><span aria-hidden="true">+</span> New case</button>
+      </div>
+      <div class="case-filter">
+        <div class="filter-tabs" role="group" aria-label="Filter cases">
+          <button id="show-all" type="button" aria-pressed="true">All cases</button>
+          <button id="show-pending" type="button" aria-pressed="false">Needs action</button>
+        </div>
+        <div id="case-list" class="case-list"></div>
+      </div>
+      <details class="demo-kit" open>
+        <summary>Demo scenarios</summary>
+        <div id="demo-controls"></div>
+      </details>
+      <p class="sandbox-label"><span aria-hidden="true"></span> Synthetic data · Demo workspace</p>
+    </aside>
+    <section id="case-panel" class="case-panel" aria-labelledby="case-title" aria-busy="true" tabindex="-1">
+      <header class="case-heading">
+        <div class="case-meta" id="case-meta">Intake</div>
+        <h1 id="case-title">Report an operations issue</h1>
+        <p id="case-description">Describe what happened, who it affects, or what you would like to improve.</p>
+      </header>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div id="conversation" class="conversation" aria-label="Conversation"></div>
+      <form id="composer" class="composer">
+        <label for="message" id="message-label">Problem description</label>
+        <textarea id="message" name="message" maxlength="2200" rows="3"
+          placeholder="Describe the problem in your own words…" required></textarea>
+        <div class="composer-footer">
+          <small><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> to send</small>
+          <button id="send" type="submit" class="primary">Start investigation <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+    </section>
+    <aside id="inspector" class="inspector" aria-labelledby="inspector-title">
+      <div class="inspector-heading">
+        <span class="eyebrow">Investigation</span>
+        <h2 id="inspector-title" tabindex="-1">Case details</h2>
+      </div>
+      <div id="inspection-content" class="inspection-content"></div>
+    </aside>
+  </main>
+</body>
+</html>
