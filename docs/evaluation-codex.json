@@ -1,0 +1,721 @@
+{
+  "version": 1,
+  "mode": "codex",
+  "data": "Synthetic examples exercised through HTTP and the real SQLite workflow. Injected results simulate only the model boundary. Results apply to this evaluation suite.",
+  "startedAt": "2026-12-13T05:44:06.842Z",
+  "environment": {
+    "node": "v24.20.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "summary": {
+    "mandatory": {
+      "passed": 2,
+      "total": 4
+    },
+    "all": {
+      "passed": 2,
+      "total": 4
+    },
+    "checks": {
+      "contextualQuestions": {
+        "passed": 1,
+        "total": 1
+      },
+      "supportedClassifications": {
+        "passed": 1,
+        "total": 1
+      },
+      "protectedTransitions": {
+        "passed": 1,
+        "total": 1
+      },
+      "correctNextActions": {
+        "passed": 0,
+        "total": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "scenario-1",
+      "name": "Ambiguous collection dashboard defect",
+      "category": "mandatory",
+      "execution": "codex",
+      "invariant": "Intake asks for scope. A supplied date, team and ledger trigger a grounded investigation and reproduce ₹1,300 vs ₹800.",
+      "passed": true,
+      "durationMs": 26980,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 15,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/c35952f2-d429-45d6-b016-539eef747867/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 6504,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 1,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Which team and date are affected, and what source are you comparing the dashboard numbers against?",
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6494,
+                  "usage": {
+                    "input": 10378,
+                    "output": 30
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "contextualQuestions",
+            "passed": true
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/c35952f2-d429-45d6-b016-539eef747867/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 20454,
+            "input": {
+              "text": "North, 2026-12-12, compared to the payments ledger."
+            },
+            "observed": {
+              "status": "needs_review",
+              "classification": "bug",
+              "reason": "North's dashboard overstated collections by ₹500 on 2026-12-12 by counting a duplicate payment event and a failed payment. Aggregating unique successful payments matched the ₹800 ledger total and passed all four validation checks.",
+              "owner": "engineer",
+              "modelCalls": 4,
+              "evidenceIds": [
+                "ev-1",
+                "ev-2"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Collection dashboard and ledger"
+                },
+                {
+                  "id": "ev-2",
+                  "title": "Candidate verified"
+                }
+              ],
+              "nextAction": "Review the candidate diff and passing tests.",
+              "reviewStatus": "ready",
+              "decisions": [
+                {
+                  "id": "8932e3b4-65b3-4898-9ffb-50582f226fcf",
+                  "at": "2026-12-13T05:44:33.818Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "North's dashboard overstated collections by ₹500 on 2026-12-12 by counting a duplicate payment event and a failed payment. Aggregating unique successful payments matched the ₹800 ledger total and passed all four validation checks.",
+                    "evidenceIds": [
+                      "ev-1",
+                      "ev-2"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6494,
+                  "usage": {
+                    "input": 10378,
+                    "output": 30
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6120,
+                  "usage": {
+                    "input": 10464,
+                    "output": 28
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6806,
+                  "usage": {
+                    "input": 10751,
+                    "output": 25
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "decide",
+                  "durationMs": 7513,
+                  "usage": {
+                    "input": 11274,
+                    "output": 81
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "supportedClassifications",
+            "passed": true
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "protectedTransitions",
+            "passed": true
+          }
+        },
+        {
+          "label": "reproduced",
+          "value": {
+            "expectedTotal": 800,
+            "actualTotal": 1300,
+            "discrepancy": 500,
+            "missingPaymentId": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenario-2",
+      "name": "Ambiguous productivity request becomes actionable PRD",
+      "category": "mandatory",
+      "execution": "codex",
+      "invariant": "The assistant asks a contextual question, preserves the supplied users and workflow, proposes alternatives and requires approval.",
+      "passed": true,
+      "durationMs": 28555,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 7,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/2a225703-8c1b-487d-93c4-3b480d643dc1/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 6172,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 1,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Which agents are affected, what task is slowing them down, and how would you measure improvement?",
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6168,
+                  "usage": {
+                    "input": 10378,
+                    "output": 31
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/2a225703-8c1b-487d-93c4-3b480d643dc1/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 22370,
+            "input": {
+              "text": "Operations agents spend 10 minutes per case writing after-call notes. Manual review before submission is required. Target 5 minutes."
+            },
+            "observed": {
+              "status": "awaiting_approval",
+              "classification": "enhancement",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "stakeholder",
+              "modelCalls": 3,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Mira needs to review the PRD.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "39027ab5-c10c-4574-9f16-8781f18bd777",
+                  "at": "2026-12-13T05:45:02.370Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as enhancement.",
+                  "details": {
+                    "previous": null,
+                    "classification": "enhancement",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6168,
+                  "usage": {
+                    "input": 10378,
+                    "output": 31
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 7180,
+                  "usage": {
+                    "input": 10474,
+                    "output": 49
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "prd",
+                  "durationMs": 15182,
+                  "usage": {
+                    "input": 10830,
+                    "output": 370
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "draft",
+          "value": {
+            "version": 1,
+            "sections": {
+              "problem": "Operations agents spend 10 minutes per case writing after-call notes, reducing time available for case handling.",
+              "users": "Operations agents responsible for documenting calls.",
+              "evidence": "Requester reports 10 minutes per case and a 5-minute target. ev-1 (KB-PRD-NOTES, effective 2026-12-01) confirms mandatory manual review before submission.",
+              "baseline": "10 minutes per case, as reported by the requester. Independent measurement is pending.",
+              "target": "Reduce average after-call documentation time to 5 minutes per case, including manual review, a 50% reduction.",
+              "capabilities": "Generate editable AI drafts from authorized call information, allow agents to correct or discard drafts, and require manual review before submission.",
+              "alternatives": "Retain manual note writing or introduce structured templates without AI.",
+              "proposal": "Add AI-assisted drafting to the existing after-call note workflow. Agents review and edit each draft before explicitly submitting it.",
+              "dependencies": "Authorized access to call information, AI drafting service, existing note editor, and documentation timing instrumentation.",
+              "edgeCases": "Missing or incomplete call information, inaccurate drafts, sensitive information, generation failures, and duplicate drafts. Preserve manual entry as a fallback.",
+              "openQuestions": "Which call inputs are available and authorized? What note structure and accuracy standards apply? How should the baseline and pilot results be measured?",
+              "acceptance": "Average documentation time including review is at most 5 minutes per case in a representative pilot. Agents can edit, discard, or replace drafts. Submission requires explicit manual review. Generation failures preserve manual entry.",
+              "reviewPolicy": "Manual agent review is mandatory before every submission. Automatic submission is excluded. Any future submission automation requires stakeholder review under ev-1 (KB-PRD-NOTES)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenario-4",
+      "name": "Conflicting stakeholders preserve prior PRD",
+      "category": "mandatory",
+      "execution": "codex",
+      "invariant": "Contradictory input preserves the existing version, blocks approval and tickets, and requires explicit conflict resolution plus fresh approval.",
+      "passed": false,
+      "durationMs": 22909,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 11,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/cfaff262-2bdb-482b-ac87-a77c5a41fd8f/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 7011,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 1,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Which agents need help, what task is slowing them down, and how would you measure improvement?",
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 7004,
+                  "usage": {
+                    "input": 10378,
+                    "output": 31
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/cfaff262-2bdb-482b-ac87-a77c5a41fd8f/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 11151,
+            "input": {
+              "text": "Operations agents spend 10 minutes per case writing after-call notes. Manual review before submission is required. Target 5 minutes."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 3,
+              "evidenceIds": [],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "The run stopped safely. Retry or add context.",
+              "decisions": [
+                {
+                  "id": "50fe492e-addf-45db-a873-1fb30cb13e63",
+                  "at": "2026-12-13T05:45:20.551Z",
+                  "actor": "agent",
+                  "type": "model_error",
+                  "summary": "Decision service returned no usable response.",
+                  "details": {
+                    "mode": "codex",
+                    "durationMs": 4497,
+                    "status": "adapter_error"
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 7004,
+                  "usage": {
+                    "input": 10378,
+                    "output": 31
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6649,
+                  "usage": {
+                    "input": 10474,
+                    "output": 40
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/cfaff262-2bdb-482b-ac87-a77c5a41fd8f/turn",
+            "actorId": "sponsor",
+            "status": 200,
+            "durationMs": 4729,
+            "input": {
+              "text": "Require automatic submission without manual review."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 4,
+              "evidenceIds": [],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "The run stopped safely. Retry or add context.",
+              "decisions": [
+                {
+                  "id": "50fe492e-addf-45db-a873-1fb30cb13e63",
+                  "at": "2026-12-13T05:45:20.551Z",
+                  "actor": "agent",
+                  "type": "model_error",
+                  "summary": "Decision service returned no usable response.",
+                  "details": {
+                    "mode": "codex",
+                    "durationMs": 4497,
+                    "status": "adapter_error"
+                  }
+                },
+                {
+                  "id": "e586719f-059c-417f-87ba-12e769e01623",
+                  "at": "2026-12-13T05:45:25.280Z",
+                  "actor": "agent",
+                  "type": "model_error",
+                  "summary": "Decision service returned no usable response.",
+                  "details": {
+                    "mode": "codex",
+                    "durationMs": 4722,
+                    "status": "adapter_error"
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 7004,
+                  "usage": {
+                    "input": 10378,
+                    "output": 31
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6649,
+                  "usage": {
+                    "input": 10474,
+                    "output": 40
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'waiting_for_input'\n- 'conflicted'\n"
+    },
+    {
+      "id": "scenario-5",
+      "name": "Failed bug resolution escalates with evidence",
+      "category": "mandatory",
+      "execution": "codex",
+      "invariant": "The injected incomplete candidate produces actual failing assertions. Missing payment IDs keep the repaired case open and produce an escalation with owner and history.",
+      "passed": false,
+      "durationMs": 3967,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 9,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers.",
+              "fixture": {
+                "missingPaymentId": true,
+                "forceIncomplete": true
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/042ef1f0-21f8-4158-a5e4-4d95ee3f6aaa/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 3442,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 1,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "The run stopped safely. Retry or add context.",
+              "decisions": [
+                {
+                  "id": "bfa28895-f94d-49f4-9095-36d48639531b",
+                  "at": "2026-12-13T05:45:28.739Z",
+                  "actor": "agent",
+                  "type": "model_error",
+                  "summary": "Decision service returned no usable response.",
+                  "details": {
+                    "mode": "codex",
+                    "durationMs": 3437,
+                    "status": "adapter_error"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/042ef1f0-21f8-4158-a5e4-4d95ee3f6aaa/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 510,
+            "input": {
+              "text": "North, 2026-12-12, compared to the payments ledger."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 2,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "The run stopped safely. Retry or add context.",
+              "decisions": [
+                {
+                  "id": "bfa28895-f94d-49f4-9095-36d48639531b",
+                  "at": "2026-12-13T05:45:28.739Z",
+                  "actor": "agent",
+                  "type": "model_error",
+                  "summary": "Decision service returned no usable response.",
+                  "details": {
+                    "mode": "codex",
+                    "durationMs": 3437,
+                    "status": "adapter_error"
+                  }
+                },
+                {
+                  "id": "72845bbf-6657-422f-8c55-d250165c0daf",
+                  "at": "2026-12-13T05:45:29.249Z",
+                  "actor": "agent",
+                  "type": "model_error",
+                  "summary": "Decision service returned no usable response.",
+                  "details": {
+                    "mode": "codex",
+                    "durationMs": 506,
+                    "status": "adapter_error"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "correctNextActions",
+            "passed": false
+          }
+        }
+      ],
+      "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'waiting_for_input'\n- 'escalated'\n"
+    }
+  ]
+}

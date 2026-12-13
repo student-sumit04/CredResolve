@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "mode": "codex",
+  "data": "Synthetic examples exercised through HTTP and the real SQLite workflow. Injected results simulate only the model boundary. Results apply to this evaluation suite.",
+  "startedAt": "2026-12-13T05:49:06.985Z",
+  "environment": {
+    "node": "v24.20.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "summary": {
+    "mandatory": {
+      "passed": 1,
+      "total": 1
+    },
+    "all": {
+      "passed": 1,
+      "total": 1
+    },
+    "checks": {
+      "correctNextActions": {
+        "passed": 1,
+        "total": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "scenario-5",
+      "name": "Failed bug resolution escalates with evidence",
+      "category": "mandatory",
+      "execution": "codex",
+      "invariant": "The injected incomplete candidate produces actual failing assertions. Missing payment IDs keep the repaired case open and produce an escalation with owner and history.",
+      "passed": true,
+      "durationMs": 31646,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 25,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers.",
+              "fixture": {
+                "missingPaymentId": true,
+                "forceIncomplete": true
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/8e380a7d-e1f9-4137-a455-83ef49a95856/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 6859,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 1,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Which team and date show the discrepancy, and what source are you comparing the dashboard numbers against?",
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6852,
+                  "usage": {
+                    "input": 12175,
+                    "output": 31
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/8e380a7d-e1f9-4137-a455-83ef49a95856/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 24747,
+            "input": {
+              "text": "North, 2026-12-12, compared to the payments ledger."
+            },
+            "observed": {
+              "status": "escalated",
+              "classification": "bug",
+              "reason": "North's dashboard showed ₹1,300 against the ledger's ₹800 on 2026-12-12. The revised candidate reproduced the ₹800 total, but the validation fixture still counted one successful event without a payment ID where it expected zero.",
+              "owner": "engineer",
+              "modelCalls": 5,
+              "evidenceIds": [
+                "ev-1",
+                "ev-3"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Collection dashboard and ledger"
+                },
+                {
+                  "id": "ev-2",
+                  "title": "Candidate failed validation"
+                },
+                {
+                  "id": "ev-3",
+                  "title": "Candidate failed validation"
+                }
+              ],
+              "nextAction": "Engineering must review the evidence and the remaining failure or configuration discrepancy.",
+              "reviewStatus": "failed",
+              "decisions": [
+                {
+                  "id": "ef92ac8f-c4bc-4324-b361-496ff095fdc9",
+                  "at": "2026-12-13T05:49:38.622Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "North's dashboard showed ₹1,300 against the ledger's ₹800 on 2026-12-12. The revised candidate reproduced the ₹800 total, but the validation fixture still counted one successful event without a payment ID where it expected zero.",
+                    "evidenceIds": [
+                      "ev-1",
+                      "ev-3"
+                    ]
+                  }
+                },
+                {
+                  "id": "d30f0c68-67a5-4ead-ab7b-a7c63176195c",
+                  "at": "2026-12-13T05:49:38.622Z",
+                  "actor": "agent",
+                  "type": "escalated",
+                  "summary": "Engineering must review the evidence and the remaining failure or configuration discrepancy.",
+                  "details": {
+                    "evidenceIds": [
+                      "ev-1",
+                      "ev-2",
+                      "ev-3"
+                    ],
+                    "failedChecks": [
+                      {
+                        "name": "Successful events missing payment identities",
+                        "passed": false,
+                        "actual": 1,
+                        "expected": 0
+                      }
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6852,
+                  "usage": {
+                    "input": 12175,
+                    "output": 31
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 5580,
+                  "usage": {
+                    "input": 12262,
+                    "output": 28
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 5562,
+                  "usage": {
+                    "input": 12549,
+                    "output": 25
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6104,
+                  "usage": {
+                    "input": 13009,
+                    "output": 25
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "decide",
+                  "durationMs": 7492,
+                  "usage": {
+                    "input": 13268,
+                    "output": 86
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "correctNextActions",
+            "passed": true
+          }
+        },
+        {
+          "label": "real assertions and escalation",
+          "value": {
+            "tests": [
+              {
+                "passed": false,
+                "assertions": [
+                  {
+                    "name": "Unique successful payment total",
+                    "passed": false,
+                    "actual": 1100,
+                    "expected": 800
+                  },
+                  {
+                    "name": "Distinct payments with equal amounts",
+                    "passed": true,
+                    "actual": 600,
+                    "expected": 600
+                  },
+                  {
+                    "name": "Failed payments are excluded",
+                    "passed": true,
+                    "actual": 0,
+                    "expected": 0
+                  },
+                  {
+                    "name": "Successful events missing payment identities",
+                    "passed": false,
+                    "actual": 1,
+                    "expected": 0
+                  }
+                ],
+                "diff": "--- a/sandbox/collections.rules.json\n+++ b/sandbox/collections.rules.json\n@@ -1,4 +1,4 @@\n {\n-  \"statusFilter\": \"all\",\n+  \"statusFilter\": \"success\",\n   \"groupBy\": \"event\"\n }",
+                "requestedRules": {
+                  "statusFilter": "success",
+                  "groupBy": "payment"
+                },
+                "appliedRules": {
+                  "statusFilter": "success",
+                  "groupBy": "event"
+                },
+                "faultInjected": true,
+                "actualTotal": 1100,
+                "expectedTotal": null,
+                "review": null
+              },
+              {
+                "passed": false,
+                "assertions": [
+                  {
+                    "name": "Unique successful payment total",
+                    "passed": true,
+                    "actual": 800,
+                    "expected": 800
+                  },
+                  {
+                    "name": "Distinct payments with equal amounts",
+                    "passed": true,
+                    "actual": 600,
+                    "expected": 600
+                  },
+                  {
+                    "name": "Failed payments are excluded",
+                    "passed": true,
+                    "actual": 0,
+                    "expected": 0
+                  },
+                  {
+                    "name": "Successful events missing payment identities",
+                    "passed": false,
+                    "actual": 1,
+                    "expected": 0
+                  }
+                ],
+                "diff": "--- a/sandbox/collections.rules.json\n+++ b/sandbox/collections.rules.json\n@@ -1,4 +1,4 @@\n {\n-  \"statusFilter\": \"all\",\n+  \"statusFilter\": \"success\",\n-  \"groupBy\": \"event\"\n+  \"groupBy\": \"payment\"\n }",
+                "requestedRules": {
+                  "statusFilter": "success",
+                  "groupBy": "payment"
+                },
+                "appliedRules": {
+                  "statusFilter": "success",
+                  "groupBy": "payment"
+                },
+                "faultInjected": false,
+                "actualTotal": 1100,
+                "expectedTotal": null,
+                "review": null
+              }
+            ],
+            "nextAction": "Engineering must review the evidence and the remaining failure or configuration discrepancy."
+          }
+        }
+      ]
+    }
+  ]
+}
