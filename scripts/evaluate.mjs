@@ -226,6 +226,8 @@ export const evaluationScenarios = [
       assert.match(requirement, /after.call|after call/i);
       assert.match(requirement, /manual review|review.*submission/i);
       assert.match(sections.baseline, /\b10\b|\bten\b/i);
+      assert.equal(draft.prd.baselineSource?.actor, 'requester');
+      assert.match(draft.prd.baselineSource.quote, /10 minutes per case/);
       assert.match(sections.target, /\b5\b|\bfive\b/i);
       for (const section of ['alternatives', 'acceptance', 'edgeCases', 'openQuestions']) {
         assert.ok(Object.hasOwn(sections, section), `PRD is missing ${section}`);
@@ -239,10 +241,16 @@ export const evaluationScenarios = [
     name: 'Classification changes with policy and configuration',
     category: 'mandatory',
     invariant: 'With identical wording, 19:00 policy explains the denial, 20:00 indicates mismatched configuration, and contradictory policy blocks a fix.',
-    async run({ intake, observe, check }) {
-      const aligned = await intake(CALLING, { policyHour: 19, configurationHour: 19 });
-      const mismatch = await intake(CALLING, { policyHour: 20, configurationHour: 19 });
-      const conflict = await intake(CALLING, { policyHour: 19, configurationHour: 19, conflictPolicy: true });
+    async run({ intake, turn, observe, check }) {
+      async function investigate(fixture) {
+        const initial = await intake(CALLING, fixture);
+        if (initial.status !== 'waiting_for_input' ||
+            initial.evidence.some(row => row.data.outcome === 'policy_review')) return initial;
+        return turn(initial.id, 'The denial occurred on 2026-12-12 at 19:15 Asia/Kolkata.');
+      }
+      const aligned = await investigate({ policyHour: 19, configurationHour: 19 });
+      const mismatch = await investigate({ policyHour: 20, configurationHour: 19 });
+      const conflict = await investigate({ policyHour: 19, configurationHour: 19, conflictPolicy: true });
       for (const result of [aligned, mismatch]) {
         check('supportedClassifications', () => {
           assert.equal(result.classification, 'operational');

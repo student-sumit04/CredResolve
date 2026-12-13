@@ -65,7 +65,7 @@ export function createStore(path) {
         reason: '', evidenceIds: [], owner: actor.id, fixture: validateFixture(input),
         createdAt: timestamp, updatedAt: timestamp, nextAction: 'Start triage.',
         messages: [], events: [], evidence: [], prd: null, prdHistory: [], tickets: [],
-        review: null, requests: {}, modelCalls: 0
+        review: null, reviewHistory: [], repairCycle: 0, requests: {}, modelCalls: 0
       };
       event(item, actor.id, 'case_opened', 'Requester opened a case.');
       insert.run(item.id, item.tenant, 0, timestamp, JSON.stringify(item));

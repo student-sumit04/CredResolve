@@ -27,11 +27,13 @@ Live modes send case context to the configured model. Use synthetic content only
 |---|---|
 | 1. Ambiguous dashboard defect | Pick **Dashboard numbers**. Reply with North, 2026-12-12 and the payments ledger. Inspect the ₹1,300 dashboard result against the ₹800 ledger total, then open the passing candidate and tests. |
 | 2. Ambiguous productivity request | Pick **Agent productivity**. Explain that operations agents spend 10 minutes on after-call notes, the target is 5 minutes, and manual review is required. Inspect the PRD and its open questions. |
-| 3. Incorrect initial classification | Pick **7 PM calling restriction**. Run the complaint with policy and config at 19:00. Start a fresh case and change policy alone to 20:00. Compare the proposed next action and evidence. Missing or conflicting policy calls for a human review. |
+| 3. Incorrect initial classification | Pick **7 PM calling restriction**. Run the complaint with policy and config at 19:00. If asked for scope, report that the denial occurred on 2026-12-12 at 19:15 Asia/Kolkata. Start a fresh case and change policy alone to 20:00. Compare the proposed next action and evidence. Missing or conflicting policy calls for a human review. |
 | 4. Conflicting stakeholders | Open the product case from scenario 2. Switch to Dev, request automatic submission without manual review, and inspect the pending change. Switch to Mira, resolve the conflict, and approve the new revision to create tickets. |
 | 5. Failed autonomous resolution | Pick **Failed autonomous fix**. Provide the same team, date and ledger context as scenario 1. Reproduce the discrepancy, then inspect the injected incomplete candidate and the missing payment identity in a separate validation fixture. Real failed assertions trigger engineering escalation. |
 
-For closure, deliver both approved tickets as Ishan in dependency order. Switch to Asha and confirm or reject the result. Rejection restores an engineering task with the requester’s reason. The engineer can also accept a passing collections patch for requester verification.
+For closure, deliver both approved tickets as Ishan in dependency order. Switch to Asha and confirm or reject the result. Rejection restores an engineering task with the requester’s reason. For a passing collections patch, Ishan can select **Accept tested patch**. If Asha reopens it, Ishan can select **Investigate rejected patch**. The previous patch and rejection remain visible in **Previous patch reviews**. Repeating the same patch cannot send it for verification again.
+
+Evidence must match the case before it can support resolution. The sandbox checks the reported team and date for collection records and historical duplicates, and checks the time of a dialer denial against its log. A PRD baseline quotes the reported current measurement and identifies its source. If no supported baseline is available, the draft labels it unknown.
 
 [Watch the captioned browser walkthrough recorded in offline rehearsal mode](docs/credresolve-demo.mp4)
 

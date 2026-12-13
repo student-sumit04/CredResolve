@@ -19,6 +19,14 @@ The report also recorded 2/2 contextual clarification checks, 3/3 evidence-backe
 
 ## Submission verification with the default provider
 
+After the evidence, rejected-patch and PRD baseline fixes, a fresh evaluation passed **all five mandatory scenarios in one live Codex run**. It checked reported-baseline attribution, the three calling-policy variants, the approval conflict, and escalation after the failed repair. The calling fixture supplies the synthetic incident time when the model asks for it. Each passing scenario required completed model output with token usage. [Current live run](evaluation-submission-guards-live.json)
+
+The first post-fix run passed four scenarios. The calling case stopped at legitimate scope questions. After the evaluator supplied the incident details, the full suite passed. [Initial post-fix run](evaluation-final-live.json)
+
+The offline suite passed all 15 scenarios, and the automated checks cover wrong-time and wrong-timezone evidence, mismatched duplicates, reopened patches and unsupported baselines. A browser check also exercised the engineer's new **Investigate rejected patch** action. [Post-fix offline results](evaluation-final-offline.json)
+
+### Previous submission checks
+
 On 13 December 2026, all **five mandatory scenarios** passed using the unconfigured application default. Each passing scenario reported real Codex output tokens. The run started from a fresh database per scenario and had no offline fallback.
 
 | Scenario | Passing duration | Report |

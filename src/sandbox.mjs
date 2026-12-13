@@ -207,6 +207,7 @@ const KNOWLEDGE = [
   {
     id: 'KB-BUG-RECEIPTS',
     type: 'resolved_bug',
+    incidentScope: { team: 'South', date: '2026-11-15' },
     title: 'WhatsApp delivery receipt delay',
     excerpt: 'For the sandbox South team on 2026-11-15, delayed WhatsApp delivery receipts recovered after the provider incident ended. This resolution applies to that incident window only.',
     source: 'Sandbox incident archive',

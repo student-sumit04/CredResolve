@@ -395,6 +395,11 @@ function renderDecision(current) {
     controls.append(button('Retry investigation', () => retryInvestigation(current), 'secondary'));
     node.append(controls);
   }
+  if (state.actor?.role === 'engineer' && current.status === 'reopened' && current.repairCycle) {
+    const controls = el('div', 'card-controls');
+    controls.append(button('Investigate rejected patch', () => retryInvestigation(current), 'primary'));
+    node.append(controls);
+  }
   if (current.evidenceIds?.length) {
     const sources = el('div', 'evidence-tags');
     for (const id of current.evidenceIds) {
@@ -598,6 +603,10 @@ function renderPrdSections(prd) {
     if (value == null || value === '') continue;
     const row = el('div', 'nested');
     row.append(el('h4', '', sectionLabels[field] || displayLabel(field)), artifact(value));
+    if (field === 'baseline' && prd.baselineSource) {
+      row.append(el('p', 'muted', 'Source: ' + actorName(prd.baselineSource.actor) +
+        (prd.baselineSource.at ? ' · ' + formatTime(prd.baselineSource.at) : '')));
+    }
     list.append(row);
   }
   return list;
@@ -693,6 +702,19 @@ function renderReview(current) {
   return node;
 }
 
+function renderReviewHistory(reviews) {
+  const node = card('Previous patch reviews');
+  for (const review of reviews) {
+    const row = el('details', 'nested');
+    const heading = el('summary', '', review.title || 'Collections candidate');
+    heading.append(el('span', 'inline-ref', review.evidenceId));
+    row.append(heading, pill('Rejected', 'negative'), artifact(review.rejectionReason));
+    if (review.diff) row.append(el('pre', '', review.diff));
+    node.append(row);
+  }
+  return node;
+}
+
 function renderTickets(current) {
   const node = card(`Engineering tickets (${current.tickets.length})`);
   for (const ticket of current.tickets) {
@@ -780,6 +802,7 @@ function renderInspector(current) {
   if (current.status === 'verification' && state.actor?.id === current.requesterId) cards.push(renderVerification());
   if (current.prd) cards.push(renderPRD(current));
   if (current.review) cards.push(renderReview(current));
+  if (current.reviewHistory?.length) cards.push(renderReviewHistory(current.reviewHistory));
   if (current.tickets?.length) cards.push(renderTickets(current));
   if (current.evidence?.length) cards.push(renderEvidence(current.evidence));
   if (current.events?.length) cards.push(renderTimeline(current.events));

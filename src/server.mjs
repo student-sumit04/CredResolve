@@ -9,6 +9,7 @@ import { decisionProvider } from './reasoner.mjs';
 import { runTurn } from './agent.mjs';
 import { sandboxTool } from './sandbox.mjs';
 import { githubPublisher } from './pull-request.mjs';
+import { reviewScopeMatches } from './case-facts.mjs';
 
 const staticFiles = {
   '/': ['index.html', 'text/html; charset=utf-8'],
@@ -127,6 +128,7 @@ export function createApp(options = {}) {
         check(input.confirm === true && input.repository === pullRequestTarget.repository &&
           input.base === (pullRequestTarget.base ?? 'main'), 400, 'Confirm the exact configured repository and base branch.');
         check(item.review && item.status === 'needs_review', 409, 'A passing candidate is required.');
+        check(reviewScopeMatches(item), 409, 'The passing candidate does not match the current case scope.');
         if (item.review.pullRequest) return json(response, 200, { case: visible(item) });
         busy.add(id);
         try {

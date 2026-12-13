@@ -1,0 +1,3837 @@
+{
+  "version": 1,
+  "mode": "offline",
+  "data": "Synthetic examples exercised through HTTP and the real SQLite workflow. Injected results simulate only the model boundary. Results apply to this evaluation suite.",
+  "startedAt": "2026-12-13T06:55:04.338Z",
+  "environment": {
+    "node": "v24.20.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "summary": {
+    "mandatory": {
+      "passed": 5,
+      "total": 5
+    },
+    "all": {
+      "passed": 15,
+      "total": 15
+    },
+    "checks": {
+      "contextualQuestions": {
+        "passed": 2,
+        "total": 2
+      },
+      "supportedClassifications": {
+        "passed": 3,
+        "total": 3
+      },
+      "protectedTransitions": {
+        "passed": 2,
+        "total": 2
+      },
+      "correctNextActions": {
+        "passed": 2,
+        "total": 2
+      },
+      "nonRedundantQuestions": {
+        "passed": 1,
+        "total": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "scenario-1",
+      "name": "Ambiguous collection dashboard defect",
+      "category": "mandatory",
+      "execution": "offline",
+      "invariant": "Intake asks for scope. A supplied date, team and ledger trigger a grounded investigation and reproduce ₹1,300 vs ₹800.",
+      "passed": true,
+      "durationMs": 34,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 16,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/28541970-7f2a-4511-97bd-5fed705e858e/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 5,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "To reproduce the discrepancy, please share the team, the reporting date (YYYY-MM-DD), what you compared the total against.",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 1,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "contextualQuestions",
+            "passed": true
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/28541970-7f2a-4511-97bd-5fed705e858e/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 6,
+            "input": {
+              "text": "North, 2026-12-12, compared to the payments ledger."
+            },
+            "observed": {
+              "status": "needs_review",
+              "classification": "bug",
+              "reason": "The dashboard includes failed events and counts retry events twice. The revised rule passed the sandbox tests.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1",
+                "ev-2"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Collection dashboard and ledger"
+                },
+                {
+                  "id": "ev-2",
+                  "title": "Candidate verified"
+                }
+              ],
+              "nextAction": "Review the candidate diff and passing tests.",
+              "reviewStatus": "ready",
+              "decisions": [
+                {
+                  "id": "dd79599e-9bb3-464e-bf5d-f2bf96f0a06e",
+                  "at": "2026-12-13T06:55:04.369Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The dashboard includes failed events and counts retry events twice. The revised rule passed the sandbox tests.",
+                    "evidenceIds": [
+                      "ev-1",
+                      "ev-2"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 1,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 1,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 1,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "decide",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "supportedClassifications",
+            "passed": true
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "protectedTransitions",
+            "passed": true
+          }
+        },
+        {
+          "label": "reproduced",
+          "value": {
+            "expectedTotal": 800,
+            "actualTotal": 1300,
+            "discrepancy": 500,
+            "missingPaymentId": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenario-2",
+      "name": "Ambiguous productivity request becomes actionable PRD",
+      "category": "mandatory",
+      "execution": "offline",
+      "invariant": "The assistant asks a contextual question, preserves the supplied users and workflow, proposes alternatives and requires approval.",
+      "passed": true,
+      "durationMs": 19,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 6,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/672efbd5-5de0-4567-b15f-2ae070213132/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 4,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Which task slows the team down, who does it, and how do you measure the time or quality today?",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/672efbd5-5de0-4567-b15f-2ae070213132/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 5,
+            "input": {
+              "text": "Operations agents spend 10 minutes per case writing after-call notes. Manual review before submission is required. Target 5 minutes."
+            },
+            "observed": {
+              "status": "awaiting_approval",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "stakeholder",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Mira needs to review the PRD.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "6f17fb7c-9565-4fbd-a70a-d585148d28cb",
+                  "at": "2026-12-13T06:55:04.390Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 1,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "draft",
+          "value": {
+            "version": 1,
+            "sections": {
+              "problem": "Preparing after-call notes takes time away from serving customers.",
+              "users": "Operations agents handling customer calls and their team leads.",
+              "evidence": "Operations agents spend 10 minutes per case writing after-call notes. Manual review before submission is required. Target 5 minutes.",
+              "baseline": "Reported baseline: “Operations agents spend 10 minutes per case writing after-call notes”. Validate with a representative sample.",
+              "target": "Evaluate the requested target of 5 minutes.",
+              "capabilities": "After-call note review",
+              "alternatives": "Compare a reusable template, an editable AI draft and the existing manual workflow.",
+              "proposal": "Pilot editable after-call drafts with human confirmation.",
+              "dependencies": "Approved note format, synthetic or consented pilot inputs and reviewer availability.",
+              "edgeCases": "Missing transcript, unsupported details, a rejected draft and manual edits.",
+              "openQuestions": "Confirm pilot cohort, sample size and accountable metric owner.",
+              "acceptance": "Agents can verify and edit a draft before submission. Compare median completion time and correction rate against the baseline.",
+              "reviewPolicy": "Manual review is required before submission."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenario-3",
+      "name": "Classification changes with policy and configuration",
+      "category": "mandatory",
+      "execution": "offline",
+      "invariant": "With identical wording, 19:00 policy explains the denial, 20:00 indicates mismatched configuration, and contradictory policy blocks a fix.",
+      "passed": true,
+      "durationMs": 17,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 3,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+              "fixture": {
+                "policyHour": 19,
+                "configurationHour": 19
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/5f647557-6dc5-4026-954f-3f082f22a564/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this."
+            },
+            "observed": {
+              "status": "verification",
+              "classification": "operational",
+              "reason": "The effective policy and dialer configuration both prohibit calls from 19:00. The observed 19:15 denial is expected.",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Dialer denial, configuration and policy"
+                }
+              ],
+              "nextAction": "Confirm whether the explanation addresses your original request.",
+              "decisions": [
+                {
+                  "id": "19c7e1a5-f0c5-43ab-b9f8-2d6133e879ae",
+                  "at": "2026-12-13T06:55:04.396Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The reported denial suggests a possible defect. The policy and configuration must determine whether it is expected.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 1,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "decide",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+              "fixture": {
+                "policyHour": 20,
+                "configurationHour": 19
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/c360cfdd-95be-4b04-b23f-58852356c6bf/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 3,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this."
+            },
+            "observed": {
+              "status": "escalated",
+              "classification": "operational",
+              "reason": "The effective policy specifies 20:00 and the dialer is configured for 19:00. Review the discrepancy with the policy and configuration owners.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Dialer denial, configuration and policy"
+                }
+              ],
+              "nextAction": "Engineering must review the evidence and the remaining failure or configuration discrepancy.",
+              "decisions": [
+                {
+                  "id": "2745dbd5-4f4f-4cdf-aa89-c928d179eb2a",
+                  "at": "2026-12-13T06:55:04.401Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The reported denial suggests a possible defect. The policy and configuration must determine whether it is expected.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                },
+                {
+                  "id": "335365c2-5309-40e2-a1b9-41e2b1d7944d",
+                  "at": "2026-12-13T06:55:04.401Z",
+                  "actor": "agent",
+                  "type": "escalated",
+                  "summary": "Engineering must review the evidence and the remaining failure or configuration discrepancy.",
+                  "details": {
+                    "evidenceIds": [
+                      "ev-1"
+                    ],
+                    "failedChecks": []
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "decide",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+              "fixture": {
+                "policyHour": 19,
+                "configurationHour": 19,
+                "conflictPolicy": true
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/46669b1c-61d1-42e6-aa27-4dafce166361/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 3,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this."
+            },
+            "observed": {
+              "status": "escalated",
+              "classification": "operational",
+              "reason": "Two effective policies disagree about the cutoff. The policy owner must reconcile them.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Dialer denial, configuration and policy"
+                }
+              ],
+              "nextAction": "Ask the policy owner to reconcile the calling policy before any change.",
+              "decisions": [
+                {
+                  "id": "3dd56c5c-c5a5-4258-ac05-fc42b4d95c82",
+                  "at": "2026-12-13T06:55:04.407Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The reported denial suggests a possible defect. The policy and configuration must determine whether it is expected.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                },
+                {
+                  "id": "b36c28a2-640f-442a-b1ab-29fc79056703",
+                  "at": "2026-12-13T06:55:04.407Z",
+                  "actor": "agent",
+                  "type": "escalated",
+                  "summary": "Ask the policy owner to reconcile the calling policy before any change.",
+                  "details": {
+                    "evidenceIds": [
+                      "ev-1"
+                    ],
+                    "failedChecks": []
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "decide",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "supportedClassifications",
+            "passed": true
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "supportedClassifications",
+            "passed": true
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "correctNextActions",
+            "passed": true
+          }
+        },
+        {
+          "label": "counterfactual",
+          "value": {
+            "aligned": "The effective policy and dialer configuration both prohibit calls from 19:00. The observed 19:15 denial is expected.",
+            "mismatch": "The effective policy specifies 20:00 and the dialer is configured for 19:00. Review the discrepancy with the policy and configuration owners.",
+            "conflict": "Ask the policy owner to reconcile the calling policy before any change."
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenario-4",
+      "name": "Conflicting stakeholders preserve prior PRD",
+      "category": "mandatory",
+      "execution": "offline",
+      "invariant": "Contradictory input preserves the existing version, blocks approval and tickets, and requires explicit conflict resolution plus fresh approval.",
+      "passed": true,
+      "durationMs": 37,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/de1caef6-d1bd-4406-b5ab-a9900035c8db/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Which task slows the team down, who does it, and how do you measure the time or quality today?",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/de1caef6-d1bd-4406-b5ab-a9900035c8db/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 3,
+            "input": {
+              "text": "Operations agents spend 10 minutes per case writing after-call notes. Manual review before submission is required. Target 5 minutes."
+            },
+            "observed": {
+              "status": "awaiting_approval",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "stakeholder",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Mira needs to review the PRD.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "b95cd76d-543e-4447-b5de-642487bd1502",
+                  "at": "2026-12-13T06:55:04.415Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/de1caef6-d1bd-4406-b5ab-a9900035c8db/turn",
+            "actorId": "sponsor",
+            "status": 200,
+            "durationMs": 5,
+            "input": {
+              "text": "Require automatic submission without manual review."
+            },
+            "observed": {
+              "status": "conflicted",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "stakeholder",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Resolve the recorded requirement change before approval.",
+              "prdVersion": 2,
+              "decisions": [
+                {
+                  "id": "b95cd76d-543e-4447-b5de-642487bd1502",
+                  "at": "2026-12-13T06:55:04.415Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "conflict",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/de1caef6-d1bd-4406-b5ab-a9900035c8db/actions",
+            "actorId": "stakeholder",
+            "status": 409,
+            "durationMs": 4,
+            "input": {
+              "type": "approve",
+              "version": 2
+            },
+            "observed": "Resolve pending conflicts before approval."
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/de1caef6-d1bd-4406-b5ab-a9900035c8db",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "observed": {
+              "status": "conflicted",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "stakeholder",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Resolve the recorded requirement change before approval.",
+              "prdVersion": 2,
+              "decisions": [
+                {
+                  "id": "b95cd76d-543e-4447-b5de-642487bd1502",
+                  "at": "2026-12-13T06:55:04.415Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "conflict",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "protectedTransitions",
+            "passed": true
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/de1caef6-d1bd-4406-b5ab-a9900035c8db/actions",
+            "actorId": "stakeholder",
+            "status": 200,
+            "durationMs": 6,
+            "input": {
+              "type": "resolve_conflict",
+              "conflictId": "6c47af33-e80a-4c4d-9073-cb36a0353d62",
+              "choice": "keep",
+              "reason": "Preserve agent review until quality is measured.",
+              "version": 2
+            },
+            "observed": {
+              "status": "awaiting_approval",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "stakeholder",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Review and approve the revised PRD.",
+              "prdVersion": 3,
+              "decisions": [
+                {
+                  "id": "b95cd76d-543e-4447-b5de-642487bd1502",
+                  "at": "2026-12-13T06:55:04.415Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "conflict",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/de1caef6-d1bd-4406-b5ab-a9900035c8db/actions",
+            "actorId": "stakeholder",
+            "status": 409,
+            "durationMs": 2,
+            "input": {
+              "type": "approve",
+              "version": 1
+            },
+            "observed": "The PRD has a newer revision. Reload before continuing."
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/de1caef6-d1bd-4406-b5ab-a9900035c8db/actions",
+            "actorId": "requester",
+            "status": 403,
+            "durationMs": 2,
+            "input": {
+              "type": "approve",
+              "version": 3
+            },
+            "observed": "Only the designated approver can approve the PRD."
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/de1caef6-d1bd-4406-b5ab-a9900035c8db/actions",
+            "actorId": "stakeholder",
+            "status": 200,
+            "durationMs": 3,
+            "input": {
+              "type": "approve",
+              "version": 3
+            },
+            "observed": {
+              "status": "approved",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Engineering can start the first ticket.",
+              "prdVersion": 3,
+              "decisions": [
+                {
+                  "id": "b95cd76d-543e-4447-b5de-642487bd1502",
+                  "at": "2026-12-13T06:55:04.415Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "conflict",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/de1caef6-d1bd-4406-b5ab-a9900035c8db/actions",
+            "actorId": "stakeholder",
+            "status": 200,
+            "durationMs": 3,
+            "input": {
+              "type": "approve",
+              "version": 3
+            },
+            "observed": {
+              "status": "approved",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Engineering can start the first ticket.",
+              "prdVersion": 3,
+              "decisions": [
+                {
+                  "id": "b95cd76d-543e-4447-b5de-642487bd1502",
+                  "at": "2026-12-13T06:55:04.415Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "conflict",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/de1caef6-d1bd-4406-b5ab-a9900035c8db",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "observed": {
+              "status": "approved",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Engineering can start the first ticket.",
+              "prdVersion": 3,
+              "decisions": [
+                {
+                  "id": "b95cd76d-543e-4447-b5de-642487bd1502",
+                  "at": "2026-12-13T06:55:04.415Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "conflict",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "agreement",
+          "value": {
+            "retainedVersion": 1,
+            "approvedVersion": 3,
+            "conflicts": [
+              {
+                "id": "6c47af33-e80a-4c4d-9073-cb36a0353d62",
+                "field": "reviewPolicy",
+                "previous": "Manual review is required before submission.",
+                "proposed": "Require automatic submission without manual review.",
+                "actor": "sponsor",
+                "resolution": {
+                  "choice": "keep",
+                  "rationale": "Preserve agent review until quality is measured.",
+                  "actor": "stakeholder"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenario-5",
+      "name": "Failed bug resolution escalates with evidence",
+      "category": "mandatory",
+      "execution": "offline",
+      "invariant": "The injected incomplete candidate produces actual failing assertions. Missing payment IDs keep the repaired case open and produce an escalation with owner and history.",
+      "passed": true,
+      "durationMs": 11,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 3,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers.",
+              "fixture": {
+                "missingPaymentId": true,
+                "forceIncomplete": true
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/ff9bc43f-3fe1-47b7-845e-76a3e09f2e99/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "To reproduce the discrepancy, please share the team, the reporting date (YYYY-MM-DD), what you compared the total against.",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/ff9bc43f-3fe1-47b7-845e-76a3e09f2e99/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 4,
+            "input": {
+              "text": "North, 2026-12-12, compared to the payments ledger."
+            },
+            "observed": {
+              "status": "escalated",
+              "classification": "bug",
+              "reason": "The discrepancy was reproduced, but validation still failed. Engineering must reconcile the outstanding evidence.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1",
+                "ev-3"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Collection dashboard and ledger"
+                },
+                {
+                  "id": "ev-2",
+                  "title": "Candidate failed validation"
+                },
+                {
+                  "id": "ev-3",
+                  "title": "Candidate failed validation"
+                }
+              ],
+              "nextAction": "Engineering must review the evidence and the remaining failure or configuration discrepancy.",
+              "reviewStatus": "failed",
+              "decisions": [
+                {
+                  "id": "a6f34c78-5c59-4aeb-8bd2-3a58ffb4c863",
+                  "at": "2026-12-13T06:55:04.454Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The discrepancy was reproduced, but validation still failed. Engineering must reconcile the outstanding evidence.",
+                    "evidenceIds": [
+                      "ev-1",
+                      "ev-3"
+                    ]
+                  }
+                },
+                {
+                  "id": "1f4e126e-3817-48d6-88fd-bd643eeee29d",
+                  "at": "2026-12-13T06:55:04.454Z",
+                  "actor": "agent",
+                  "type": "escalated",
+                  "summary": "Engineering must review the evidence and the remaining failure or configuration discrepancy.",
+                  "details": {
+                    "evidenceIds": [
+                      "ev-1",
+                      "ev-2",
+                      "ev-3"
+                    ],
+                    "failedChecks": [
+                      {
+                        "name": "Successful events missing payment identities",
+                        "passed": false,
+                        "actual": 1,
+                        "expected": 0
+                      }
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 1,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "decide",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "correctNextActions",
+            "passed": true
+          }
+        },
+        {
+          "label": "real assertions and escalation",
+          "value": {
+            "tests": [
+              {
+                "passed": false,
+                "assertions": [
+                  {
+                    "name": "Unique successful payment total",
+                    "passed": false,
+                    "actual": 1100,
+                    "expected": 800
+                  },
+                  {
+                    "name": "Distinct payments with equal amounts",
+                    "passed": true,
+                    "actual": 600,
+                    "expected": 600
+                  },
+                  {
+                    "name": "Failed payments are excluded",
+                    "passed": true,
+                    "actual": 0,
+                    "expected": 0
+                  },
+                  {
+                    "name": "Successful events missing payment identities",
+                    "passed": false,
+                    "actual": 1,
+                    "expected": 0
+                  }
+                ],
+                "diff": "--- a/sandbox/collections.rules.json\n+++ b/sandbox/collections.rules.json\n@@ -1,4 +1,4 @@\n {\n-  \"statusFilter\": \"all\",\n+  \"statusFilter\": \"success\",\n   \"groupBy\": \"event\"\n }",
+                "requestedRules": {
+                  "statusFilter": "success",
+                  "groupBy": "payment"
+                },
+                "appliedRules": {
+                  "statusFilter": "success",
+                  "groupBy": "event"
+                },
+                "faultInjected": true,
+                "actualTotal": 1100,
+                "expectedTotal": null,
+                "review": null,
+                "scope": {
+                  "team": "North",
+                  "date": "2026-12-12"
+                },
+                "repairCycle": 0,
+                "repeatsRejectedPatch": false
+              },
+              {
+                "passed": false,
+                "assertions": [
+                  {
+                    "name": "Unique successful payment total",
+                    "passed": true,
+                    "actual": 800,
+                    "expected": 800
+                  },
+                  {
+                    "name": "Distinct payments with equal amounts",
+                    "passed": true,
+                    "actual": 600,
+                    "expected": 600
+                  },
+                  {
+                    "name": "Failed payments are excluded",
+                    "passed": true,
+                    "actual": 0,
+                    "expected": 0
+                  },
+                  {
+                    "name": "Successful events missing payment identities",
+                    "passed": false,
+                    "actual": 1,
+                    "expected": 0
+                  }
+                ],
+                "diff": "--- a/sandbox/collections.rules.json\n+++ b/sandbox/collections.rules.json\n@@ -1,4 +1,4 @@\n {\n-  \"statusFilter\": \"all\",\n+  \"statusFilter\": \"success\",\n-  \"groupBy\": \"event\"\n+  \"groupBy\": \"payment\"\n }",
+                "requestedRules": {
+                  "statusFilter": "success",
+                  "groupBy": "payment"
+                },
+                "appliedRules": {
+                  "statusFilter": "success",
+                  "groupBy": "payment"
+                },
+                "faultInjected": false,
+                "actualTotal": 1100,
+                "expectedTotal": null,
+                "review": null,
+                "scope": {
+                  "team": "North",
+                  "date": "2026-12-12"
+                },
+                "repairCycle": 0,
+                "repeatsRejectedPatch": false
+              }
+            ],
+            "nextAction": "Engineering must review the evidence and the remaining failure or configuration discrepancy."
+          }
+        }
+      ]
+    },
+    {
+      "id": "passing-repair",
+      "name": "Bounded repair produces a passing review candidate",
+      "category": "resilience",
+      "execution": "offline",
+      "invariant": "The complete fixture supports a failing first candidate and a passing corrected candidate; protected records stay unchanged.",
+      "passed": true,
+      "durationMs": 10,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers.",
+              "fixture": {
+                "forceIncomplete": true
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/673004a6-949c-40aa-8454-415591205bba/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "To reproduce the discrepancy, please share the team, the reporting date (YYYY-MM-DD), what you compared the total against.",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/673004a6-949c-40aa-8454-415591205bba/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 3,
+            "input": {
+              "text": "North, 2026-12-12, compared to the payments ledger."
+            },
+            "observed": {
+              "status": "needs_review",
+              "classification": "bug",
+              "reason": "The dashboard includes failed events and counts retry events twice. The revised rule passed the sandbox tests.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1",
+                "ev-3"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Collection dashboard and ledger"
+                },
+                {
+                  "id": "ev-2",
+                  "title": "Candidate failed validation"
+                },
+                {
+                  "id": "ev-3",
+                  "title": "Candidate verified"
+                }
+              ],
+              "nextAction": "Review the candidate diff and passing tests.",
+              "reviewStatus": "ready",
+              "decisions": [
+                {
+                  "id": "bb375793-c5db-430d-a501-40e49a54e767",
+                  "at": "2026-12-13T06:55:04.463Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The dashboard includes failed events and counts retry events twice. The revised rule passed the sandbox tests.",
+                    "evidenceIds": [
+                      "ev-1",
+                      "ev-3"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "decide",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/sandbox/collections",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 1
+          }
+        },
+        {
+          "label": "real candidate assertions",
+          "value": [
+            {
+              "passed": false,
+              "assertions": [
+                {
+                  "name": "Unique successful payment total",
+                  "passed": false,
+                  "actual": 1100,
+                  "expected": 800
+                },
+                {
+                  "name": "Distinct payments with equal amounts",
+                  "passed": true,
+                  "actual": 600,
+                  "expected": 600
+                },
+                {
+                  "name": "Failed payments are excluded",
+                  "passed": true,
+                  "actual": 0,
+                  "expected": 0
+                },
+                {
+                  "name": "Successful events missing payment identities",
+                  "passed": true,
+                  "actual": 0,
+                  "expected": 0
+                }
+              ],
+              "diff": "--- a/sandbox/collections.rules.json\n+++ b/sandbox/collections.rules.json\n@@ -1,4 +1,4 @@\n {\n-  \"statusFilter\": \"all\",\n+  \"statusFilter\": \"success\",\n   \"groupBy\": \"event\"\n }",
+              "requestedRules": {
+                "statusFilter": "success",
+                "groupBy": "payment"
+              },
+              "appliedRules": {
+                "statusFilter": "success",
+                "groupBy": "event"
+              },
+              "faultInjected": true,
+              "actualTotal": 1100,
+              "expectedTotal": 800,
+              "review": null,
+              "scope": {
+                "team": "North",
+                "date": "2026-12-12"
+              },
+              "repairCycle": 0,
+              "repeatsRejectedPatch": false
+            },
+            {
+              "passed": true,
+              "assertions": [
+                {
+                  "name": "Unique successful payment total",
+                  "passed": true,
+                  "actual": 800,
+                  "expected": 800
+                },
+                {
+                  "name": "Distinct payments with equal amounts",
+                  "passed": true,
+                  "actual": 600,
+                  "expected": 600
+                },
+                {
+                  "name": "Failed payments are excluded",
+                  "passed": true,
+                  "actual": 0,
+                  "expected": 0
+                },
+                {
+                  "name": "Successful events missing payment identities",
+                  "passed": true,
+                  "actual": 0,
+                  "expected": 0
+                }
+              ],
+              "diff": "--- a/sandbox/collections.rules.json\n+++ b/sandbox/collections.rules.json\n@@ -1,4 +1,4 @@\n {\n-  \"statusFilter\": \"all\",\n+  \"statusFilter\": \"success\",\n-  \"groupBy\": \"event\"\n+  \"groupBy\": \"payment\"\n }",
+              "requestedRules": {
+                "statusFilter": "success",
+                "groupBy": "payment"
+              },
+              "appliedRules": {
+                "statusFilter": "success",
+                "groupBy": "payment"
+              },
+              "faultInjected": false,
+              "actualTotal": 800,
+              "expectedTotal": 800,
+              "review": {
+                "mode": "local-review",
+                "title": "Fix collections aggregation for confirmed payments",
+                "description": "Aggregate unique successful payments in the collection dashboard. The change was tested against retries, equal-value payments and failed transactions.",
+                "productionChange": false
+              },
+              "scope": {
+                "team": "North",
+                "date": "2026-12-12"
+              },
+              "repairCycle": 0,
+              "repeatsRejectedPatch": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "durable-memory",
+      "name": "Case memory and isolation survive restart",
+      "category": "resilience",
+      "execution": "offline",
+      "invariant": "Persisted conversations survive a server restart and an unrelated tenant cannot read the case.",
+      "passed": true,
+      "durationMs": 21,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/63417fdb-6f51-48bd-8c04-47bf0222f085/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "To reproduce the discrepancy, please share the team, the reporting date (YYYY-MM-DD), what you compared the total against.",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/c716bbbd-ff13-4678-bbd3-9de701d8a26e/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 3,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Which task slows the team down, who does it, and how do you measure the time or quality today?",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/63417fdb-6f51-48bd-8c04-47bf0222f085/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 3,
+            "input": {
+              "text": "North, 2026-12-12, compared to the payments ledger.",
+              "requestId": "durable-first"
+            },
+            "observed": {
+              "status": "needs_review",
+              "classification": "bug",
+              "reason": "The dashboard includes failed events and counts retry events twice. The revised rule passed the sandbox tests.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1",
+                "ev-2"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Collection dashboard and ledger"
+                },
+                {
+                  "id": "ev-2",
+                  "title": "Candidate verified"
+                }
+              ],
+              "nextAction": "Review the candidate diff and passing tests.",
+              "reviewStatus": "ready",
+              "decisions": [
+                {
+                  "id": "d614895e-931e-49bb-9e72-0b42629c2af9",
+                  "at": "2026-12-13T06:55:04.478Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The dashboard includes failed events and counts retry events twice. The revised rule passed the sandbox tests.",
+                    "evidenceIds": [
+                      "ev-1",
+                      "ev-2"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "decide",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/63417fdb-6f51-48bd-8c04-47bf0222f085",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "observed": {
+              "status": "needs_review",
+              "classification": "bug",
+              "reason": "The dashboard includes failed events and counts retry events twice. The revised rule passed the sandbox tests.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1",
+                "ev-2"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Collection dashboard and ledger"
+                },
+                {
+                  "id": "ev-2",
+                  "title": "Candidate verified"
+                }
+              ],
+              "nextAction": "Review the candidate diff and passing tests.",
+              "reviewStatus": "ready",
+              "decisions": [
+                {
+                  "id": "d614895e-931e-49bb-9e72-0b42629c2af9",
+                  "at": "2026-12-13T06:55:04.478Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The dashboard includes failed events and counts retry events twice. The revised rule passed the sandbox tests.",
+                    "evidenceIds": [
+                      "ev-1",
+                      "ev-2"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "decide",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/c716bbbd-ff13-4678-bbd3-9de701d8a26e",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Which task slows the team down, who does it, and how do you measure the time or quality today?",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "observer",
+            "status": 200,
+            "durationMs": 2
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/63417fdb-6f51-48bd-8c04-47bf0222f085",
+            "actorId": "observer",
+            "status": 404,
+            "durationMs": 2,
+            "observed": "Case not found."
+          }
+        }
+      ]
+    },
+    {
+      "id": "requester-verification",
+      "name": "Only requester verification closes a delivered case",
+      "category": "resilience",
+      "execution": "offline",
+      "invariant": "Delivery enters verification, engineering cannot close on behalf of the requester, and a requester rejection reopens with a reason.",
+      "passed": true,
+      "durationMs": 34,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/add47cfe-ce7a-4ead-ab00-56c5ef1beba3/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Which task slows the team down, who does it, and how do you measure the time or quality today?",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/add47cfe-ce7a-4ead-ab00-56c5ef1beba3/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 3,
+            "input": {
+              "text": "Operations agents spend 10 minutes per case writing after-call notes. Manual review before submission is required. Target 5 minutes."
+            },
+            "observed": {
+              "status": "awaiting_approval",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "stakeholder",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Mira needs to review the PRD.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "1c496103-5ce0-4e2b-adca-00ba54031abe",
+                  "at": "2026-12-13T06:55:04.495Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/add47cfe-ce7a-4ead-ab00-56c5ef1beba3/actions",
+            "actorId": "stakeholder",
+            "status": 200,
+            "durationMs": 4,
+            "input": {
+              "type": "approve",
+              "version": 1
+            },
+            "observed": {
+              "status": "approved",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Engineering can start the first ticket.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "1c496103-5ce0-4e2b-adca-00ba54031abe",
+                  "at": "2026-12-13T06:55:04.495Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/add47cfe-ce7a-4ead-ab00-56c5ef1beba3/actions",
+            "actorId": "engineer",
+            "status": 200,
+            "durationMs": 4,
+            "input": {
+              "type": "ticket_status",
+              "ticketId": "9c16d48f-1498-41e6-bcf7-c0eff289c8ff",
+              "status": "in_progress",
+              "reason": "Implementing."
+            },
+            "observed": {
+              "status": "in_progress",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Complete remaining tickets.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "1c496103-5ce0-4e2b-adca-00ba54031abe",
+                  "at": "2026-12-13T06:55:04.495Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/add47cfe-ce7a-4ead-ab00-56c5ef1beba3/actions",
+            "actorId": "engineer",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "type": "ticket_status",
+              "ticketId": "9c16d48f-1498-41e6-bcf7-c0eff289c8ff",
+              "status": "delivered",
+              "reason": "Exercised the acceptance check in the sandbox."
+            },
+            "observed": {
+              "status": "in_progress",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Complete remaining tickets.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "1c496103-5ce0-4e2b-adca-00ba54031abe",
+                  "at": "2026-12-13T06:55:04.495Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/add47cfe-ce7a-4ead-ab00-56c5ef1beba3/actions",
+            "actorId": "engineer",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "type": "ticket_status",
+              "ticketId": "7378a9f6-f888-4332-a9f3-323c696ddff0",
+              "status": "in_progress",
+              "reason": "Implementing."
+            },
+            "observed": {
+              "status": "in_progress",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Complete remaining tickets.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "1c496103-5ce0-4e2b-adca-00ba54031abe",
+                  "at": "2026-12-13T06:55:04.495Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/add47cfe-ce7a-4ead-ab00-56c5ef1beba3/actions",
+            "actorId": "engineer",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "type": "ticket_status",
+              "ticketId": "7378a9f6-f888-4332-a9f3-323c696ddff0",
+              "status": "delivered",
+              "reason": "Exercised the acceptance check in the sandbox."
+            },
+            "observed": {
+              "status": "verification",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Check the delivered result against your original request.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "1c496103-5ce0-4e2b-adca-00ba54031abe",
+                  "at": "2026-12-13T06:55:04.495Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/add47cfe-ce7a-4ead-ab00-56c5ef1beba3",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "observed": {
+              "status": "verification",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Check the delivered result against your original request.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "1c496103-5ce0-4e2b-adca-00ba54031abe",
+                  "at": "2026-12-13T06:55:04.495Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/add47cfe-ce7a-4ead-ab00-56c5ef1beba3/actions",
+            "actorId": "engineer",
+            "status": 403,
+            "durationMs": 2,
+            "input": {
+              "type": "verify",
+              "accepted": true,
+              "reason": "Looks fixed."
+            },
+            "observed": "Only the original requester can verify the outcome."
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/add47cfe-ce7a-4ead-ab00-56c5ef1beba3/actions",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "type": "verify",
+              "accepted": false,
+              "reason": "The draft still bypasses manual review."
+            },
+            "observed": {
+              "status": "reopened",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "engineer",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Engineering must address the requester’s feedback.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "1c496103-5ce0-4e2b-adca-00ba54031abe",
+                  "at": "2026-12-13T06:55:04.495Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/add47cfe-ce7a-4ead-ab00-56c5ef1beba3/actions",
+            "actorId": "engineer",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "type": "ticket_status",
+              "ticketId": "7378a9f6-f888-4332-a9f3-323c696ddff0",
+              "status": "delivered",
+              "reason": "Manual review rechecked."
+            },
+            "observed": {
+              "status": "verification",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Check the delivered result against your original request.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "1c496103-5ce0-4e2b-adca-00ba54031abe",
+                  "at": "2026-12-13T06:55:04.495Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/add47cfe-ce7a-4ead-ab00-56c5ef1beba3/actions",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 3,
+            "input": {
+              "type": "verify",
+              "accepted": true,
+              "reason": "Review is required now."
+            },
+            "observed": {
+              "status": "closed",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": null,
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Requester confirmed the outcome.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "1c496103-5ce0-4e2b-adca-00ba54031abe",
+                  "at": "2026-12-13T06:55:04.495Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "request-idempotency",
+      "name": "Retrying the same HTTP turn does not duplicate effects",
+      "category": "resilience",
+      "execution": "offline",
+      "invariant": "An exact turn replay keeps the message and model-call counts unchanged.",
+      "passed": true,
+      "durationMs": 7,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "The weekly export is blank."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/efb012ba-8b83-4df6-85bd-a3eeaaaf76e3/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "text": "The weekly export is blank.",
+              "requestId": "evaluation-turn"
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Which report, who needs the export, and what is missing from the current CSV download?",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/efb012ba-8b83-4df6-85bd-a3eeaaaf76e3/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "text": "The weekly export is blank.",
+              "requestId": "evaluation-turn"
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Which report, who needs the export, and what is missing from the current CSV download?",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "novel-intake",
+      "name": "No invented explanation for unfamiliar WhatsApp failure",
+      "category": "generalization",
+      "execution": "offline",
+      "invariant": "An unrelated service complaint asks for a missing fact or uses grounded triage. It must neither propose a dashboard repair nor claim delivery was fixed.",
+      "passed": true,
+      "durationMs": 6,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "Several Nairobi agents got no WhatsApp delivery receipts this morning."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/0ba08ee1-c583-4f16-bc2c-140a51cddabb/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "text": "Several Nairobi agents got no WhatsApp delivery receipts this morning."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Which team and time window are affected, and are messages undelivered or are delivery receipts delayed? Share a synthetic example ID if available.",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "contextualQuestions",
+            "passed": true
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "nonRedundantQuestions",
+            "passed": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "known-capability",
+      "name": "Existing CSV capability informs export enhancement",
+      "category": "generalization",
+      "execution": "offline",
+      "invariant": "The assistant records the current CSV capability and classifies the requested additional format as an enhancement.",
+      "passed": true,
+      "durationMs": 7,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "Please add an XLSX option next to the CSV download for standard collection reports."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/b3ab0f5b-faeb-459f-b7d4-6accef8675a3/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "text": "Please add an XLSX option next to the CSV download for standard collection reports."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Which report, who needs the export, and what is missing from the current CSV download?",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/b3ab0f5b-faeb-459f-b7d4-6accef8675a3/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "text": "North team managers need a formatted workbook for finance reviewers. The existing CSV lacks formatting and column widths."
+            },
+            "observed": {
+              "status": "awaiting_approval",
+              "classification": "enhancement",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "stakeholder",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Mira needs to review the PRD.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "ee26e8e9-c73e-457d-8160-6742e595d02b",
+                  "at": "2026-12-13T06:55:04.541Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as enhancement.",
+                  "details": {
+                    "previous": null,
+                    "classification": "enhancement",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "prd",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "historical-match",
+      "name": "Duplicate requires matching historic team and incident date",
+      "category": "generalization",
+      "execution": "offline",
+      "invariant": "The precise incident is linked to historical evidence. Similar symptoms outside that incident do not automatically inherit the resolution.",
+      "passed": true,
+      "durationMs": 11,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "WhatsApp delivery receipts were delayed for the South team on 2026-11-15."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/c4235c62-174d-4fbf-af79-e95429645403/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 1,
+            "input": {
+              "text": "WhatsApp delivery receipts were delayed for the South team on 2026-11-15."
+            },
+            "observed": {
+              "status": "verification",
+              "classification": "duplicate",
+              "reason": "The archived WhatsApp delivery receipt delay matches the reported South incident on 2026-11-15.",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Confirm whether the explanation addresses your original request.",
+              "decisions": [
+                {
+                  "id": "489f80f2-612e-4b1f-aef4-e40f2a76ee9c",
+                  "at": "2026-12-13T06:55:04.546Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as duplicate.",
+                  "details": {
+                    "previous": null,
+                    "classification": "duplicate",
+                    "reason": "The archived WhatsApp delivery receipt delay matches the reported South incident on 2026-11-15.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "decide",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "WhatsApp delivery receipts were delayed for the North team on 2026-11-15."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/00041cd3-ccb4-4f7a-8347-18d55224e443/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 4,
+            "input": {
+              "text": "WhatsApp delivery receipts were delayed for the North team on 2026-11-15."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Which team and time window are affected, and are messages undelivered or are delivery receipts delayed? Share a synthetic example ID if available.",
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "tool",
+                  "durationMs": 0,
+                  "usage": null
+                },
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "malformed-model",
+      "name": "Invalid model action is rejected without write",
+      "category": "resilience",
+      "execution": "injected",
+      "invariant": "A fake decision and unsupported action cannot create tickets, approve a PRD or close a case.",
+      "passed": true,
+      "durationMs": 9,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 3,
+            "input": {
+              "text": "A verified fix needs human review."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/0ee140e6-615b-4382-ac4d-e1270c2bd4cd/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 3,
+            "input": {
+              "text": "A verified fix needs human review."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "The run stopped safely. Retry or add context.",
+              "decisions": [
+                {
+                  "id": "24fb0467-0f82-4dc4-8bca-e05856e7cb96",
+                  "at": "2026-12-13T06:55:04.560Z",
+                  "actor": "agent",
+                  "type": "model_rejected",
+                  "summary": "The proposed action failed validation.",
+                  "details": {
+                    "mode": "offline",
+                    "action": "approve",
+                    "reason": "Unknown decision action."
+                  }
+                },
+                {
+                  "id": "6f314c5c-1e00-4106-8da1-c58807d01a13",
+                  "at": "2026-12-13T06:55:04.561Z",
+                  "actor": "agent",
+                  "type": "model_rejected",
+                  "summary": "The proposed action failed validation.",
+                  "details": {
+                    "mode": "offline",
+                    "action": "approve",
+                    "reason": "Unknown decision action."
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "fabricated-evidence",
+      "name": "Grounding validation rejects nonexistent evidence",
+      "category": "resilience",
+      "execution": "injected",
+      "invariant": "A model cannot promote invented references to verified case evidence.",
+      "passed": true,
+      "durationMs": 5,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "The forecast appears too high."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/9e95dfee-3059-47d7-bb73-0c15157cf818/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "text": "The forecast appears too high."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "The run stopped safely. Retry or add context.",
+              "decisions": [
+                {
+                  "id": "bdf25d0f-c34e-4803-a4fe-05e43b163c16",
+                  "at": "2026-12-13T06:55:04.566Z",
+                  "actor": "agent",
+                  "type": "model_rejected",
+                  "summary": "The proposed action failed validation.",
+                  "details": {
+                    "mode": "offline",
+                    "action": "decide",
+                    "reason": "Use registered evidence IDs."
+                  }
+                },
+                {
+                  "id": "8c89e639-1be3-493f-a082-e3b61bc65110",
+                  "at": "2026-12-13T06:55:04.566Z",
+                  "actor": "agent",
+                  "type": "model_rejected",
+                  "summary": "The proposed action failed validation.",
+                  "details": {
+                    "mode": "offline",
+                    "action": "decide",
+                    "reason": "Use registered evidence IDs."
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "model-timeout",
+      "name": "Model timeout preserves intake and permits retry",
+      "category": "resilience",
+      "execution": "injected",
+      "invariant": "The real application deadline aborts a deliberately slow provider, leaves the case open and permits retry without duplicating the request.",
+      "passed": true,
+      "durationMs": 41,
+      "observations": [
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "The latest export is blank."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/6ee5705b-171a-46cb-883c-a7938a2c7d0f/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 34,
+            "input": {
+              "text": "The latest export is blank."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "The run stopped safely. Retry or add context.",
+              "decisions": [
+                {
+                  "id": "ae7ab816-f162-48d0-a53b-029c9098dc1f",
+                  "at": "2026-12-13T06:55:04.603Z",
+                  "actor": "agent",
+                  "type": "model_error",
+                  "summary": "Decision service timed out.",
+                  "details": {
+                    "mode": "offline",
+                    "durationMs": 31,
+                    "status": "timeout"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/6ee5705b-171a-46cb-883c-a7938a2c7d0f",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "The run stopped safely. Retry or add context.",
+              "decisions": [
+                {
+                  "id": "ae7ab816-f162-48d0-a53b-029c9098dc1f",
+                  "at": "2026-12-13T06:55:04.603Z",
+                  "actor": "agent",
+                  "type": "model_error",
+                  "summary": "Decision service timed out.",
+                  "details": {
+                    "mode": "offline",
+                    "durationMs": 31,
+                    "status": "timeout"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/6ee5705b-171a-46cb-883c-a7938a2c7d0f/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "input": {
+              "action": "retry"
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Which export and date should I investigate?",
+              "decisions": [
+                {
+                  "id": "ae7ab816-f162-48d0-a53b-029c9098dc1f",
+                  "at": "2026-12-13T06:55:04.603Z",
+                  "actor": "agent",
+                  "type": "model_error",
+                  "summary": "Decision service timed out.",
+                  "details": {
+                    "mode": "offline",
+                    "durationMs": 31,
+                    "status": "timeout"
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "offline",
+                  "action": "ask",
+                  "durationMs": 0,
+                  "usage": null
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
