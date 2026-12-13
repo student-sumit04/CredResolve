@@ -28,9 +28,8 @@
   <main class="workspace">
     <aside class="sidebar" aria-label="Case inbox">
       <div class="sidebar-heading">
-        <span class="eyebrow">Operations</span>
         <h2>Inbox</h2>
-        <button id="new-case" type="button" class="primary"><span aria-hidden="true">+</span> New case</button>
+        <button id="new-case" type="button" class="primary"><span class="plus-icon" aria-hidden="true"></span>New case</button>
       </div>
       <div class="case-filter">
         <div class="filter-tabs" role="group" aria-label="Filter cases">
@@ -50,6 +49,16 @@
         <div class="case-meta" id="case-meta">Intake</div>
         <h1 id="case-title">Report an operations issue</h1>
         <p id="case-description">Describe what happened, who it affects, or what you would like to improve.</p>
+        <div class="intake-art" aria-hidden="true">
+          <span class="art-orbit orbit-outer"></span>
+          <span class="art-orbit orbit-inner"></span>
+          <span class="art-link link-left"></span>
+          <span class="art-link link-right"></span>
+          <span class="art-node node-left"></span>
+          <span class="art-node node-right"></span>
+          <span class="art-node node-bottom"></span>
+          <span class="art-center"><span class="check-icon"></span></span>
+        </div>
       </header>
       <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
       <div id="conversation" class="conversation" aria-label="Conversation"></div>
@@ -65,7 +74,7 @@
     </section>
     <aside id="inspector" class="inspector" aria-labelledby="inspector-title">
       <div class="inspector-heading">
-        <span class="eyebrow">Investigation</span>
+        <span class="inspector-icon" aria-hidden="true"></span>
         <h2 id="inspector-title" tabindex="-1">Case details</h2>
       </div>
       <div id="inspection-content" class="inspection-content"></div>

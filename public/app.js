@@ -216,7 +216,9 @@ function renderCaseList() {
   $('case-list').replaceChildren(...(list.length ? list.map((item) => {
     const row = button('', () => openCase(item.id), 'case-item');
     row.setAttribute('aria-current', String(item.id === state.current?.id));
-    row.append(el('span', '', item.title || item.id), statusPill(item.status));
+    const detail = el('span', 'case-item-content');
+    detail.append(el('span', 'case-item-title', item.title || item.id), statusPill(item.status));
+    row.append(el('span', 'case-item-icon'), detail);
     return row;
   }) : [el('p', 'list-empty', state.pendingOnly ? 'No cases need action.' : 'No cases yet.')]));
 }
@@ -243,7 +245,9 @@ function pickExample(example) {
 function renderDemoControls() {
   const controls = examples.map((example) => {
     const item = button('', () => pickExample(example), 'demo-button');
-    item.append(el('span', 'demo-code', example.number), el('span', 'demo-label', example.name));
+    const code = el('span', 'demo-code', example.number);
+    code.setAttribute('aria-hidden', 'true');
+    item.append(code, el('span', 'demo-label', example.name));
     return item;
   });
   const fixtureOptions = [
@@ -279,12 +283,19 @@ function renderDemoControls() {
 function intakeCard() {
   const card = el('section', 'intake');
   const grid = el('div', 'intake-grid');
-  for (const example of examples.slice(0, 3)) {
+  const icons = ['chart', 'notes', 'clock'];
+  for (const [index, example] of examples.slice(0, 3).entries()) {
     const entry = button('', () => pickExample(example), 'intake-button');
-    entry.append(el('strong', '', example.name), el('span', '', example.detail));
+    const icon = el('span', `example-icon ${icons[index]}`);
+    icon.setAttribute('aria-hidden', 'true');
+    const copy = el('span', 'example-copy');
+    copy.append(el('strong', '', example.name), el('span', 'example-detail', example.detail));
+    const arrow = el('span', 'example-arrow', '↗');
+    arrow.setAttribute('aria-hidden', 'true');
+    entry.append(icon, copy, arrow);
     grid.append(entry);
   }
-  card.append(el('h2', '', 'Try an example'), el('p', '', 'Load a sample request or write your own below.'), grid);
+  card.append(el('h2', '', 'Start with an example'), grid);
   return card;
 }
 
@@ -302,6 +313,9 @@ function timestamp(at) {
 }
 
 function renderConversation(current) {
+  const panel = $('case-panel');
+  panel.classList.toggle('intake-panel', !current);
+  panel.classList.toggle('active-case', Boolean(current));
   const canWrite = current ? current.status !== 'closed' : state.actor?.role === 'requester';
   $('message').readOnly = !canWrite;
   $('send').disabled = !canWrite;
@@ -325,7 +339,8 @@ function renderConversation(current) {
     const actorId = typeof message.actor === 'object' ? message.actor.id : message.actor;
     const agent = ['agent', 'assistant', 'system', 'resolve'].includes(actorId);
     const row = el('article', `message ${agent ? 'agent' : ''}`);
-    const avatar = el('div', 'avatar', agent ? 'R' : name.split(/\s+/).slice(0, 2).map((part) => part[0]).join(''));
+    const avatar = el('div', 'avatar', agent ? '' : name.split(/\s+/).slice(0, 2).map((part) => part[0]).join(''));
+    if (agent) avatar.append(el('span', 'check-icon'));
     avatar.setAttribute('aria-hidden', 'true');
     const body = el('div', 'message-body');
     const meta = el('div', 'message-meta');
@@ -403,16 +418,73 @@ function renderDecision(current) {
 function renderEvidence(evidence) {
   const node = card(`Evidence (${evidence.length})`);
   for (const item of evidence) {
-    const row = el('details', 'nested');
+    const row = el('details', 'nested evidence-record');
     row.id = `evidence-${item.id}`;
     const title = el('summary', '', item.title || item.id);
     title.append(el('span', 'inline-ref', item.id));
     row.append(title);
     if (item.summary) row.append(el('p', 'muted', item.summary));
-    if (item.data !== undefined) row.append(artifact(item.data));
+    if (item.data !== undefined) {
+      row.append(renderEvidenceFacts(item.data));
+      const raw = el('details', 'raw-evidence');
+      raw.append(el('summary', '', 'Raw evidence'), artifact(item.data));
+      row.append(raw);
+    }
     node.append(row);
   }
   return node;
+}
+
+function facts(entries) {
+  const grid = el('dl', 'facts-grid');
+  for (const [label, value] of entries) {
+    const fact = el('div', 'fact');
+    fact.append(el('dt', '', label), el('dd', '', value));
+    grid.append(fact);
+  }
+  return grid;
+}
+
+function renderEvidenceFacts(data) {
+  const content = document.createDocumentFragment();
+  if (data?.reconciliation) {
+    const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+    const { actualTotal, expectedTotal } = data.reconciliation;
+    content.append(facts([
+      ['Dashboard total', money.format(actualTotal)],
+      ['Unique successes', expectedTotal == null ? 'Unverified' : money.format(expectedTotal)],
+    ]));
+  }
+  if (data?.configuration && Array.isArray(data.policies)) {
+    const cutoff = data.policies.map(({ cutoffHour }) => `${cutoffHour}:00`).join(' / ');
+    content.append(facts([
+      ['Policy cutoff', cutoff || 'Unavailable'],
+      ['Dialer cutoff', `${data.configuration.cutoffHour}:00`],
+    ]));
+  }
+  if (Array.isArray(data?.assertions)) content.append(renderCheckResults(data.assertions));
+  if (Array.isArray(data?.matches) && data.matches.length) {
+    const list = el('ul', 'knowledge-list');
+    for (const match of data.matches) {
+      const row = el('li');
+      row.append(el('strong', '', match.title), el('p', 'muted', match.excerpt));
+      list.append(row);
+    }
+    content.append(list);
+  }
+  return content;
+}
+
+function renderCheckResults(checks) {
+  const list = el('ul', 'check-results');
+  for (const check of checks) {
+    const row = el('li');
+    const result = pill(check.passed ? 'Pass' : 'Fail', check.passed ? 'positive' : 'negative');
+    row.append(el('span', '', check.name), result);
+    if (!check.passed) row.append(el('span', 'check-values', `Expected ${check.expected} · Observed ${check.actual}`));
+    list.append(row);
+  }
+  return list;
 }
 
 async function caseAction(action) {
@@ -592,7 +664,9 @@ function renderReview(current) {
     if (!review[field]) continue;
     const block = el('details', 'nested');
     if (field === 'tests') block.open = true;
-    block.append(el('summary', '', caption), typeof review[field] === 'string' ? el('pre', '', review[field]) : artifact(review[field]));
+    const body = field === 'tests' && Array.isArray(review[field]) ? renderCheckResults(review[field]) :
+      typeof review[field] === 'string' ? el('pre', '', review[field]) : artifact(review[field]);
+    block.append(el('summary', '', caption), body);
     node.append(block);
   }
   if (review.status || review.diff) {
@@ -687,8 +761,18 @@ function renderTimeline(events) {
 
 function renderInspector(current) {
   if (!current) {
-    const empty = card('Ready for intake', 'empty');
-    empty.append(el('p', 'muted', 'Classification, supporting evidence, and decisions will appear after you submit a request.'));
+    const empty = card('What happens next', 'empty');
+    const stages = el('ol', 'intake-stages');
+    for (const [title, detail] of [
+      ['Clarify the request', 'Resolve asks for the context it needs.'],
+      ['Gather evidence', 'Check records and see what informs the decision.'],
+      ['Review the outcome', 'Approve, verify, or hand off unresolved work.'],
+    ]) {
+      const step = el('li');
+      step.append(el('strong', '', title), el('p', 'muted', detail));
+      stages.append(step);
+    }
+    empty.append(stages);
     $('inspection-content').replaceChildren(empty);
     return;
   }
