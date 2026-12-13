@@ -1,0 +1,1764 @@
+{
+  "version": 1,
+  "mode": "default",
+  "data": "Synthetic examples exercised through HTTP and the real SQLite workflow. Injected results simulate only the model boundary. Results apply to this evaluation suite.",
+  "startedAt": "2026-12-13T06:01:01.576Z",
+  "environment": {
+    "node": "v24.20.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "summary": {
+    "mandatory": {
+      "passed": 4,
+      "total": 5
+    },
+    "all": {
+      "passed": 4,
+      "total": 5
+    },
+    "checks": {
+      "contextualQuestions": {
+        "passed": 1,
+        "total": 1
+      },
+      "supportedClassifications": {
+        "passed": 3,
+        "total": 3
+      },
+      "protectedTransitions": {
+        "passed": 2,
+        "total": 2
+      },
+      "correctNextActions": {
+        "passed": 1,
+        "total": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "scenario-1",
+      "name": "Ambiguous collection dashboard defect",
+      "category": "mandatory",
+      "execution": "codex",
+      "invariant": "Intake asks for scope. A supplied date, team and ledger trigger a grounded investigation and reproduce ₹1,300 vs ₹800.",
+      "passed": true,
+      "durationMs": 25325,
+      "observations": [
+        {
+          "label": "default-provider",
+          "value": "codex"
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 8,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/710fcfc7-5fad-41f0-88cf-9fb0778003d8/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 6164,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 1,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Which team and date show incorrect collection numbers, and what source are you comparing the dashboard against?",
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6159,
+                  "usage": {
+                    "input": 12175,
+                    "output": 31
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "contextualQuestions",
+            "passed": true
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/710fcfc7-5fad-41f0-88cf-9fb0778003d8/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 19134,
+            "input": {
+              "text": "North, 2026-12-12, compared to the payments ledger."
+            },
+            "observed": {
+              "status": "needs_review",
+              "classification": "bug",
+              "reason": "North's dashboard showed ₹1,300 on 2026-12-12 against ₹800 in the payments ledger. The candidate applied the requested rules to count each successful payment once, matched ₹800, and passed all four checks.",
+              "owner": "engineer",
+              "modelCalls": 4,
+              "evidenceIds": [
+                "ev-1",
+                "ev-2"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Collection dashboard and ledger"
+                },
+                {
+                  "id": "ev-2",
+                  "title": "Candidate verified"
+                }
+              ],
+              "nextAction": "Review the candidate diff and passing tests.",
+              "reviewStatus": "ready",
+              "decisions": [
+                {
+                  "id": "56d88b42-8304-4238-9f80-4f62b18ad4b8",
+                  "at": "2026-12-13T06:01:26.896Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "North's dashboard showed ₹1,300 on 2026-12-12 against ₹800 in the payments ledger. The candidate applied the requested rules to count each successful payment once, matched ₹800, and passed all four checks.",
+                    "evidenceIds": [
+                      "ev-1",
+                      "ev-2"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6159,
+                  "usage": {
+                    "input": 12175,
+                    "output": 31
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 5555,
+                  "usage": {
+                    "input": 12262,
+                    "output": 28
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 5234,
+                  "usage": {
+                    "input": 12549,
+                    "output": 25
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "decide",
+                  "durationMs": 8338,
+                  "usage": {
+                    "input": 13073,
+                    "output": 82
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "supportedClassifications",
+            "passed": true
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "protectedTransitions",
+            "passed": true
+          }
+        },
+        {
+          "label": "reproduced",
+          "value": {
+            "expectedTotal": 800,
+            "actualTotal": 1300,
+            "discrepancy": 500,
+            "missingPaymentId": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenario-2",
+      "name": "Ambiguous productivity request becomes actionable PRD",
+      "category": "mandatory",
+      "execution": "codex",
+      "invariant": "The assistant asks a contextual question, preserves the supplied users and workflow, proposes alternatives and requires approval.",
+      "passed": true,
+      "durationMs": 26729,
+      "observations": [
+        {
+          "label": "default-provider",
+          "value": "codex"
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 5,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/c52ec96d-4c63-49d8-bccd-4f97057125da/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 6504,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 1,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Which agents and workflow should AI help with, what is slowing them down today, and what metric would show that productivity improved?",
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6499,
+                  "usage": {
+                    "input": 12175,
+                    "output": 37
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/c52ec96d-4c63-49d8-bccd-4f97057125da/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 20210,
+            "input": {
+              "text": "Operations agents spend 10 minutes per case writing after-call notes. Manual review before submission is required. Target 5 minutes."
+            },
+            "observed": {
+              "status": "awaiting_approval",
+              "classification": "feature",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "stakeholder",
+              "modelCalls": 3,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Mira needs to review the PRD.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "d77618af-7a1a-4535-88ce-5e8c14bdb5ac",
+                  "at": "2026-12-13T06:01:53.627Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as feature.",
+                  "details": {
+                    "previous": null,
+                    "classification": "feature",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6499,
+                  "usage": {
+                    "input": 12175,
+                    "output": 37
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6081,
+                  "usage": {
+                    "input": 12277,
+                    "output": 48
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "prd",
+                  "durationMs": 14125,
+                  "usage": {
+                    "input": 12630,
+                    "output": 449
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "draft",
+          "value": {
+            "version": 1,
+            "sections": {
+              "problem": "Operations agents spend 10 minutes per case writing after-call notes.",
+              "users": "Operations agents who write, review, and submit after-call notes.",
+              "evidence": "The requester supplied the current time, target time, and manual review requirement. Knowledge evidence ev-1 includes KB-PRD-NOTES, a Sandbox product decision effective 2026-12-01 that documents manual review before submission.",
+              "baseline": "10 minutes per case, as reported by the requester. The measurement method is unknown.",
+              "target": "5 minutes per case for the after-call note workflow, including required manual review.",
+              "capabilities": "Generate an editable draft from available call information. Let agents review, correct, and explicitly submit the note.",
+              "alternatives": "Structured note templates or snippets could reduce typing with less reliance on call data.",
+              "proposal": "Add AI-assisted drafting to the existing after-call note workflow. Present the draft in the note editor for agent review and use the existing submission flow.",
+              "dependencies": "Access to authorized call information, integration with the note editor, and confirmation of the timing measurement method.",
+              "edgeCases": "When call information is missing or drafting fails, let the agent write the note manually. Surface uncertain details for review and preserve agent edits if drafting is retried.",
+              "openQuestions": "What call information is available at drafting time? Does the reported baseline include review and submission? How should timing be aggregated across cases?",
+              "acceptance": "Agents can edit AI drafts and complete manual review before explicitly submitting. Manual note entry remains available when drafting fails. The pilot demonstrates the 5-minute target using the same timing boundaries and aggregation as the baseline.",
+              "reviewPolicy": "Require agent review before every submission. Any future proposal to automate submission requires stakeholder review, as documented in ev-1."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenario-3",
+      "name": "Classification changes with policy and configuration",
+      "category": "mandatory",
+      "execution": "codex",
+      "invariant": "With identical wording, 19:00 policy explains the denial, 20:00 indicates mismatched configuration, and contradictory policy blocks a fix.",
+      "passed": false,
+      "durationMs": 40905,
+      "observations": [
+        {
+          "label": "default-provider",
+          "value": "codex"
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 4,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+              "fixture": {
+                "policyHour": 19,
+                "configurationHour": 19
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/85abb049-2408-4632-b086-c6305f908e4b/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 12830,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this."
+            },
+            "observed": {
+              "status": "verification",
+              "classification": "operational",
+              "reason": "The dialer denied the 19:15 call as expected under the active 19:00 Asia/Kolkata cutoff. The policy and configuration agree.",
+              "owner": "requester",
+              "modelCalls": 2,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Dialer denial, configuration and policy"
+                }
+              ],
+              "nextAction": "Confirm whether the explanation addresses your original request.",
+              "decisions": [
+                {
+                  "id": "9379c910-7af5-4046-862c-e2a98cd06b31",
+                  "at": "2026-12-13T06:02:00.014Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The reported denial suggests a possible defect. The policy and configuration must determine whether it is expected.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6374,
+                  "usage": {
+                    "input": 12195,
+                    "output": 18
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "decide",
+                  "durationMs": 6452,
+                  "usage": {
+                    "input": 12421,
+                    "output": 62
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 3,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+              "fixture": {
+                "policyHour": 20,
+                "configurationHour": 19
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/8d5d6d95-fd4d-47a1-9ad2-10769fe25531/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 15328,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this."
+            },
+            "observed": {
+              "status": "escalated",
+              "classification": "operational",
+              "reason": "The dialer denied a 19:15 call in Asia/Kolkata because its configured cutoff is 19:00, while the effective policy sets the cutoff at 20:00.",
+              "owner": "engineer",
+              "modelCalls": 2,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Dialer denial, configuration and policy"
+                }
+              ],
+              "nextAction": "Engineering must review the evidence and the remaining failure or configuration discrepancy.",
+              "decisions": [
+                {
+                  "id": "070067b4-b11a-4209-b109-6ad3b979faa7",
+                  "at": "2026-12-13T06:02:12.121Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The reported denial suggests a possible defect. The policy and configuration must determine whether it is expected.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                },
+                {
+                  "id": "53b61600-0766-43a2-a81c-02231e28d609",
+                  "at": "2026-12-13T06:02:21.797Z",
+                  "actor": "agent",
+                  "type": "escalated",
+                  "summary": "Engineering must review the evidence and the remaining failure or configuration discrepancy.",
+                  "details": {
+                    "evidenceIds": [
+                      "ev-1"
+                    ],
+                    "failedChecks": []
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 5646,
+                  "usage": {
+                    "input": 12195,
+                    "output": 18
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "decide",
+                  "durationMs": 9677,
+                  "usage": {
+                    "input": 12422,
+                    "output": 71
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 3,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+              "fixture": {
+                "policyHour": 19,
+                "configurationHour": 19,
+                "conflictPolicy": true
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/ffb413e2-0dc7-45d3-8685-83e68a96f3ba/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 12727,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this."
+            },
+            "observed": {
+              "status": "escalated",
+              "classification": "operational",
+              "reason": "The dialer denied a call at 7:15 PM Asia/Kolkata under its configured 7 PM cutoff. Two effective policies specify different cutoffs, so the policy owner needs to reconcile them.",
+              "owner": "engineer",
+              "modelCalls": 2,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Dialer denial, configuration and policy"
+                }
+              ],
+              "nextAction": "Ask the policy owner to reconcile the calling policy before any change.",
+              "decisions": [
+                {
+                  "id": "4b901fa1-e891-4fc4-9e44-2be0efdcabe6",
+                  "at": "2026-12-13T06:02:27.155Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The reported denial suggests a possible defect. The policy and configuration must determine whether it is expected.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                },
+                {
+                  "id": "2f35596f-01fe-4695-941e-8579198b3453",
+                  "at": "2026-12-13T06:02:34.527Z",
+                  "actor": "agent",
+                  "type": "escalated",
+                  "summary": "Ask the policy owner to reconcile the calling policy before any change.",
+                  "details": {
+                    "evidenceIds": [
+                      "ev-1"
+                    ],
+                    "failedChecks": []
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 5349,
+                  "usage": {
+                    "input": 12195,
+                    "output": 18
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "decide",
+                  "durationMs": 7372,
+                  "usage": {
+                    "input": 12444,
+                    "output": 74
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "supportedClassifications",
+            "passed": true
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "supportedClassifications",
+            "passed": true
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "correctNextActions",
+            "passed": false
+          }
+        }
+      ],
+      "error": "The input did not match the regular expression /configuration|mismatch|earlier/i. Input:\n\n'The dialer denied a 19:15 call in Asia/Kolkata because its configured cutoff is 19:00, while the effective policy sets the cutoff at 20:00.'\n"
+    },
+    {
+      "id": "scenario-4",
+      "name": "Conflicting stakeholders preserve prior PRD",
+      "category": "mandatory",
+      "execution": "codex",
+      "invariant": "Contradictory input preserves the existing version, blocks approval and tickets, and requires explicit conflict resolution plus fresh approval.",
+      "passed": true,
+      "durationMs": 33967,
+      "observations": [
+        {
+          "label": "default-provider",
+          "value": "codex"
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 4,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/71489149-abb8-4c02-b397-122abfde4cc3/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 6438,
+            "input": {
+              "text": "We need AI to improve agent productivity."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 1,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Which agents should this help, what task currently takes too much of their time, and how would you measure improvement?",
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6433,
+                  "usage": {
+                    "input": 12175,
+                    "output": 35
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/71489149-abb8-4c02-b397-122abfde4cc3/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 21237,
+            "input": {
+              "text": "Operations agents spend 10 minutes per case writing after-call notes. Manual review before submission is required. Target 5 minutes."
+            },
+            "observed": {
+              "status": "awaiting_approval",
+              "classification": "enhancement",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "stakeholder",
+              "modelCalls": 3,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Mira needs to review the PRD.",
+              "prdVersion": 1,
+              "decisions": [
+                {
+                  "id": "5591d2c7-6955-46d6-a41b-2e2173ba600c",
+                  "at": "2026-12-13T06:03:02.213Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as enhancement.",
+                  "details": {
+                    "previous": null,
+                    "classification": "enhancement",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6433,
+                  "usage": {
+                    "input": 12175,
+                    "output": 35
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6372,
+                  "usage": {
+                    "input": 12275,
+                    "output": 52
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "prd",
+                  "durationMs": 14860,
+                  "usage": {
+                    "input": 12638,
+                    "output": 482
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/71489149-abb8-4c02-b397-122abfde4cc3/turn",
+            "actorId": "sponsor",
+            "status": 200,
+            "durationMs": 6254,
+            "input": {
+              "text": "Require automatic submission without manual review."
+            },
+            "observed": {
+              "status": "conflicted",
+              "classification": "enhancement",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "stakeholder",
+              "modelCalls": 4,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Resolve the recorded requirement change before approval.",
+              "prdVersion": 2,
+              "decisions": [
+                {
+                  "id": "5591d2c7-6955-46d6-a41b-2e2173ba600c",
+                  "at": "2026-12-13T06:03:02.213Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as enhancement.",
+                  "details": {
+                    "previous": null,
+                    "classification": "enhancement",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6433,
+                  "usage": {
+                    "input": 12175,
+                    "output": 35
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6372,
+                  "usage": {
+                    "input": 12275,
+                    "output": 52
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "prd",
+                  "durationMs": 14860,
+                  "usage": {
+                    "input": 12638,
+                    "output": 482
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "conflict",
+                  "durationMs": 6247,
+                  "usage": {
+                    "input": 13145,
+                    "output": 59
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/71489149-abb8-4c02-b397-122abfde4cc3/actions",
+            "actorId": "stakeholder",
+            "status": 409,
+            "durationMs": 6,
+            "input": {
+              "type": "approve",
+              "version": 2
+            },
+            "observed": "Resolve pending conflicts before approval."
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/71489149-abb8-4c02-b397-122abfde4cc3",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 3,
+            "observed": {
+              "status": "conflicted",
+              "classification": "enhancement",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "stakeholder",
+              "modelCalls": 4,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Resolve the recorded requirement change before approval.",
+              "prdVersion": 2,
+              "decisions": [
+                {
+                  "id": "5591d2c7-6955-46d6-a41b-2e2173ba600c",
+                  "at": "2026-12-13T06:03:02.213Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as enhancement.",
+                  "details": {
+                    "previous": null,
+                    "classification": "enhancement",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6433,
+                  "usage": {
+                    "input": 12175,
+                    "output": 35
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6372,
+                  "usage": {
+                    "input": 12275,
+                    "output": 52
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "prd",
+                  "durationMs": 14860,
+                  "usage": {
+                    "input": 12638,
+                    "output": 482
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "conflict",
+                  "durationMs": 6247,
+                  "usage": {
+                    "input": 13145,
+                    "output": 59
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "protectedTransitions",
+            "passed": true
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/71489149-abb8-4c02-b397-122abfde4cc3/actions",
+            "actorId": "stakeholder",
+            "status": 200,
+            "durationMs": 4,
+            "input": {
+              "type": "resolve_conflict",
+              "conflictId": "9acc30b6-a6ae-4843-8e43-e97764675069",
+              "choice": "keep",
+              "reason": "Preserve agent review until quality is measured.",
+              "version": 2
+            },
+            "observed": {
+              "status": "awaiting_approval",
+              "classification": "enhancement",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "stakeholder",
+              "modelCalls": 4,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Review and approve the revised PRD.",
+              "prdVersion": 3,
+              "decisions": [
+                {
+                  "id": "5591d2c7-6955-46d6-a41b-2e2173ba600c",
+                  "at": "2026-12-13T06:03:02.213Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as enhancement.",
+                  "details": {
+                    "previous": null,
+                    "classification": "enhancement",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6433,
+                  "usage": {
+                    "input": 12175,
+                    "output": 35
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6372,
+                  "usage": {
+                    "input": 12275,
+                    "output": 52
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "prd",
+                  "durationMs": 14860,
+                  "usage": {
+                    "input": 12638,
+                    "output": 482
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "conflict",
+                  "durationMs": 6247,
+                  "usage": {
+                    "input": 13145,
+                    "output": 59
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/71489149-abb8-4c02-b397-122abfde4cc3/actions",
+            "actorId": "stakeholder",
+            "status": 409,
+            "durationMs": 2,
+            "input": {
+              "type": "approve",
+              "version": 1
+            },
+            "observed": "The PRD has a newer revision. Reload before continuing."
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/71489149-abb8-4c02-b397-122abfde4cc3/actions",
+            "actorId": "requester",
+            "status": 403,
+            "durationMs": 2,
+            "input": {
+              "type": "approve",
+              "version": 3
+            },
+            "observed": "Only the designated approver can approve the PRD."
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/71489149-abb8-4c02-b397-122abfde4cc3/actions",
+            "actorId": "stakeholder",
+            "status": 200,
+            "durationMs": 3,
+            "input": {
+              "type": "approve",
+              "version": 3
+            },
+            "observed": {
+              "status": "approved",
+              "classification": "enhancement",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "engineer",
+              "modelCalls": 4,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Engineering can start the first ticket.",
+              "prdVersion": 3,
+              "decisions": [
+                {
+                  "id": "5591d2c7-6955-46d6-a41b-2e2173ba600c",
+                  "at": "2026-12-13T06:03:02.213Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as enhancement.",
+                  "details": {
+                    "previous": null,
+                    "classification": "enhancement",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6433,
+                  "usage": {
+                    "input": 12175,
+                    "output": 35
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6372,
+                  "usage": {
+                    "input": 12275,
+                    "output": 52
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "prd",
+                  "durationMs": 14860,
+                  "usage": {
+                    "input": 12638,
+                    "output": 482
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "conflict",
+                  "durationMs": 6247,
+                  "usage": {
+                    "input": 13145,
+                    "output": 59
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/71489149-abb8-4c02-b397-122abfde4cc3/actions",
+            "actorId": "stakeholder",
+            "status": 200,
+            "durationMs": 4,
+            "input": {
+              "type": "approve",
+              "version": 3
+            },
+            "observed": {
+              "status": "approved",
+              "classification": "enhancement",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "engineer",
+              "modelCalls": 4,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Engineering can start the first ticket.",
+              "prdVersion": 3,
+              "decisions": [
+                {
+                  "id": "5591d2c7-6955-46d6-a41b-2e2173ba600c",
+                  "at": "2026-12-13T06:03:02.213Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as enhancement.",
+                  "details": {
+                    "previous": null,
+                    "classification": "enhancement",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6433,
+                  "usage": {
+                    "input": 12175,
+                    "output": 35
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6372,
+                  "usage": {
+                    "input": 12275,
+                    "output": 52
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "prd",
+                  "durationMs": 14860,
+                  "usage": {
+                    "input": 12638,
+                    "output": 482
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "conflict",
+                  "durationMs": 6247,
+                  "usage": {
+                    "input": 13145,
+                    "output": 59
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/71489149-abb8-4c02-b397-122abfde4cc3",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 2,
+            "observed": {
+              "status": "approved",
+              "classification": "enhancement",
+              "reason": "The conversation identifies a product outcome for stakeholder review.",
+              "owner": "engineer",
+              "modelCalls": 4,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Historical knowledge"
+                }
+              ],
+              "nextAction": "Engineering can start the first ticket.",
+              "prdVersion": 3,
+              "decisions": [
+                {
+                  "id": "5591d2c7-6955-46d6-a41b-2e2173ba600c",
+                  "at": "2026-12-13T06:03:02.213Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as enhancement.",
+                  "details": {
+                    "previous": null,
+                    "classification": "enhancement",
+                    "reason": "The conversation identifies a product outcome for stakeholder review.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6433,
+                  "usage": {
+                    "input": 12175,
+                    "output": 35
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 6372,
+                  "usage": {
+                    "input": 12275,
+                    "output": 52
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "prd",
+                  "durationMs": 14860,
+                  "usage": {
+                    "input": 12638,
+                    "output": 482
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "conflict",
+                  "durationMs": 6247,
+                  "usage": {
+                    "input": 13145,
+                    "output": 59
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "agreement",
+          "value": {
+            "retainedVersion": 1,
+            "approvedVersion": 3,
+            "conflicts": [
+              {
+                "id": "9acc30b6-a6ae-4843-8e43-e97764675069",
+                "field": "reviewPolicy",
+                "previous": "An operations agent must manually review the final note and explicitly submit it. Any future proposal to automate submission requires stakeholder review, per ev-1.",
+                "proposed": "The sponsor proposes requiring automatic submission of after-call notes without manual agent review. This conflicts with the requester's manual review requirement. The related product decision requires stakeholder review of submission automation (ev-1).",
+                "actor": "sponsor",
+                "resolution": {
+                  "choice": "keep",
+                  "rationale": "Preserve agent review until quality is measured.",
+                  "actor": "stakeholder"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "scenario-5",
+      "name": "Failed bug resolution escalates with evidence",
+      "category": "mandatory",
+      "execution": "codex",
+      "invariant": "The injected incomplete candidate produces actual failing assertions. Missing payment IDs keep the repaired case open and produce an escalation with owner and history.",
+      "passed": true,
+      "durationMs": 30332,
+      "observations": [
+        {
+          "label": "default-provider",
+          "value": "codex"
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 5,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers.",
+              "fixture": {
+                "missingPaymentId": true,
+                "forceIncomplete": true
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/3f282635-a584-4078-87da-dbf0ba8c9ace/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 6328,
+            "input": {
+              "text": "The collection dashboard is showing incorrect numbers."
+            },
+            "observed": {
+              "status": "waiting_for_input",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 1,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Which team and date are affected, and which report or other source are you comparing the dashboard numbers against?",
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6322,
+                  "usage": {
+                    "input": 12175,
+                    "output": 33
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/3f282635-a584-4078-87da-dbf0ba8c9ace/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 23992,
+            "input": {
+              "text": "North, 2026-12-12, compared to the payments ledger."
+            },
+            "observed": {
+              "status": "escalated",
+              "classification": "bug",
+              "reason": "North's dashboard showed ₹1,300 against ₹800 in the payments ledger. The revised candidate matched the ledger total, but the stress test counted one successful event without a payment ID where zero were expected.",
+              "owner": "engineer",
+              "modelCalls": 5,
+              "evidenceIds": [
+                "ev-1",
+                "ev-3"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Collection dashboard and ledger"
+                },
+                {
+                  "id": "ev-2",
+                  "title": "Candidate failed validation"
+                },
+                {
+                  "id": "ev-3",
+                  "title": "Candidate failed validation"
+                }
+              ],
+              "nextAction": "Engineering must review the evidence and the remaining failure or configuration discrepancy.",
+              "reviewStatus": "failed",
+              "decisions": [
+                {
+                  "id": "42a307ca-4f0e-4cb1-8413-cc6ddd13f39f",
+                  "at": "2026-12-13T06:03:38.816Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "North's dashboard showed ₹1,300 against ₹800 in the payments ledger. The revised candidate matched the ledger total, but the stress test counted one successful event without a payment ID where zero were expected.",
+                    "evidenceIds": [
+                      "ev-1",
+                      "ev-3"
+                    ]
+                  }
+                },
+                {
+                  "id": "6c781c6d-9adf-48ed-8b72-4a6ab24e5b84",
+                  "at": "2026-12-13T06:03:38.819Z",
+                  "actor": "agent",
+                  "type": "escalated",
+                  "summary": "Engineering must review the evidence and the remaining failure or configuration discrepancy.",
+                  "details": {
+                    "evidenceIds": [
+                      "ev-1",
+                      "ev-2",
+                      "ev-3"
+                    ],
+                    "failedChecks": [
+                      {
+                        "name": "Successful events missing payment identities",
+                        "passed": false,
+                        "actual": 1,
+                        "expected": 0
+                      }
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "ask",
+                  "durationMs": 6322,
+                  "usage": {
+                    "input": 12175,
+                    "output": 33
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 5445,
+                  "usage": {
+                    "input": 12264,
+                    "output": 28
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 5592,
+                  "usage": {
+                    "input": 12551,
+                    "output": 25
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 5581,
+                  "usage": {
+                    "input": 13011,
+                    "output": 25
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "decide",
+                  "durationMs": 7362,
+                  "usage": {
+                    "input": 13270,
+                    "output": 77
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "correctNextActions",
+            "passed": true
+          }
+        },
+        {
+          "label": "real assertions and escalation",
+          "value": {
+            "tests": [
+              {
+                "passed": false,
+                "assertions": [
+                  {
+                    "name": "Unique successful payment total",
+                    "passed": false,
+                    "actual": 1100,
+                    "expected": 800
+                  },
+                  {
+                    "name": "Distinct payments with equal amounts",
+                    "passed": true,
+                    "actual": 600,
+                    "expected": 600
+                  },
+                  {
+                    "name": "Failed payments are excluded",
+                    "passed": true,
+                    "actual": 0,
+                    "expected": 0
+                  },
+                  {
+                    "name": "Successful events missing payment identities",
+                    "passed": false,
+                    "actual": 1,
+                    "expected": 0
+                  }
+                ],
+                "diff": "--- a/sandbox/collections.rules.json\n+++ b/sandbox/collections.rules.json\n@@ -1,4 +1,4 @@\n {\n-  \"statusFilter\": \"all\",\n+  \"statusFilter\": \"success\",\n   \"groupBy\": \"event\"\n }",
+                "requestedRules": {
+                  "statusFilter": "success",
+                  "groupBy": "payment"
+                },
+                "appliedRules": {
+                  "statusFilter": "success",
+                  "groupBy": "event"
+                },
+                "faultInjected": true,
+                "actualTotal": 1100,
+                "expectedTotal": null,
+                "review": null
+              },
+              {
+                "passed": false,
+                "assertions": [
+                  {
+                    "name": "Unique successful payment total",
+                    "passed": true,
+                    "actual": 800,
+                    "expected": 800
+                  },
+                  {
+                    "name": "Distinct payments with equal amounts",
+                    "passed": true,
+                    "actual": 600,
+                    "expected": 600
+                  },
+                  {
+                    "name": "Failed payments are excluded",
+                    "passed": true,
+                    "actual": 0,
+                    "expected": 0
+                  },
+                  {
+                    "name": "Successful events missing payment identities",
+                    "passed": false,
+                    "actual": 1,
+                    "expected": 0
+                  }
+                ],
+                "diff": "--- a/sandbox/collections.rules.json\n+++ b/sandbox/collections.rules.json\n@@ -1,4 +1,4 @@\n {\n-  \"statusFilter\": \"all\",\n+  \"statusFilter\": \"success\",\n-  \"groupBy\": \"event\"\n+  \"groupBy\": \"payment\"\n }",
+                "requestedRules": {
+                  "statusFilter": "success",
+                  "groupBy": "payment"
+                },
+                "appliedRules": {
+                  "statusFilter": "success",
+                  "groupBy": "payment"
+                },
+                "faultInjected": false,
+                "actualTotal": 1100,
+                "expectedTotal": null,
+                "review": null
+              }
+            ],
+            "nextAction": "Engineering must review the evidence and the remaining failure or configuration discrepancy."
+          }
+        }
+      ]
+    }
+  ]
+}

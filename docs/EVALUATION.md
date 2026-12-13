@@ -17,7 +17,21 @@ On 13 December 2026, Node.js 24.20.0 on macOS arm64 passed **5/5 mandatory scena
 
 The report also recorded 2/2 contextual clarification checks, 3/3 evidence-backed classification checks, 2/2 protected transition checks, 2/2 expected next-action checks and 1/1 check that an already supplied region stayed answered.
 
-## Live Codex evaluation
+## Submission verification with the default provider
+
+On 13 December 2026, all **five mandatory scenarios** passed using the unconfigured application default. Each passing scenario reported real Codex output tokens. The run started from a fresh database per scenario and had no offline fallback.
+
+| Scenario | Passing duration | Report |
+|---|---:|---|
+| 1. Dashboard defect | 25.3 s | [Default-provider suite](evaluation-submission-live.json) |
+| 2. Productivity PRD | 26.7 s | [Default-provider suite](evaluation-submission-live.json) |
+| 3. Calling policy | 36.5 s | [Default-provider rerun](evaluation-submission-calling.json) |
+| 4. Stakeholder conflict | 34.0 s | [Default-provider suite](evaluation-submission-live.json) |
+| 5. Failed repair and escalation | 30.3 s | [Default-provider suite](evaluation-submission-live.json) |
+
+The first run passed four cases. Its calling case correctly explained the mismatch and recommended review, but the rubric rejected the word “configured.” The corrected check accepts that wording and still verifies the state transition and structured evidence. The targeted rerun passed.
+
+## Earlier live Codex runs
 
 All five mandatory scenarios passed in focused live runs on 13 December 2026. Durations include HTTP and Codex CLI startup. The fixtures are synthetic. These samples establish tested behavior and help identify latency and failure modes. They are too small to estimate production reliability.
 
@@ -33,7 +47,13 @@ The first multi-case live run had provider errors in scenarios 4 and 5. In a sub
 
 ## Rerun against a provider
 
-If your model adapter is configured, run the same scenario through it.
+Use the following command with a signed-in Codex CLI to check the submission's default configuration. It starts each application without a provider override, reads its active provider through HTTP and requires reported model token usage for each passing scenario. Ensure `RESOLVE_MODE` is unset before running it.
+
+```sh
+npm run evaluate -- --mode default --case scenario-1,scenario-2,scenario-3,scenario-4,scenario-5 --out docs/evaluation-submission-live.json
+```
+
+To check the separate OpenAI API adapter, configure its key and run:
 
 ```bash
 node --env-file-if-exists=.env scripts/evaluate.mjs --mode openai --case scenario-3 --out docs/evaluation-openai.json

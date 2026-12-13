@@ -4,19 +4,19 @@ CredResolve is a local AI product and engineering workspace for operations reque
 
 ## Run it
 
-Requires Node.js 24.20.0 and a browser. The application has no package installation step.
+Requires Node.js 24.20.0, a browser, network access and a signed-in Codex CLI available on your PATH. Check the CLI with `codex login status`. If needed, run `codex login`. The application itself has no package installation step.
 
 ```sh
 npm start
 ```
 
-Open [localhost:3400](http://127.0.0.1:3400). Select a scenario in **Try a scenario** and submit it. The switcher provides five synthetic accounts. Asha files and verifies cases, Mira approves PRDs, Dev supplies a second stakeholder perspective, and Ishan reviews candidates and updates tickets. **Other workspace** demonstrates tenant isolation. Running a fresh case resets the demo context without clearing history.
+Open [localhost:3400](http://127.0.0.1:3400) and check that the header says **Live model**. Select a scenario in **Demo scenarios** and submit it. The switcher provides five synthetic accounts. Asha files and verifies cases, Mira approves PRDs, Dev supplies a second stakeholder perspective, and Ishan reviews candidates and updates tickets. **Other workspace** demonstrates tenant isolation. Running a fresh case resets the demo context without clearing history.
 
-The default **Offline sandbox** runs deterministic local reasoning and real local tool checks. To exercise the live decision loop, use a signed-in Codex CLI or supply an OpenAI API key.
+The default **Live model** runs the Codex CLI for each decision. You can set `CODEX_MODEL` to select a model available to your account. To use the OpenAI API instead, copy `.env.example` to `.env` and set `RESOLVE_MODE=openai` and `OPENAI_API_KEY`. Model errors keep the case open for retry.
 
 ```sh
-RESOLVE_MODE=codex npm start
-# Or copy .env.example to .env and set RESOLVE_MODE=openai and OPENAI_API_KEY there.
+# Optional offline rehearsal
+RESOLVE_MODE=offline npm start
 ```
 
 Live modes send case context to the configured model. Use synthetic content only. SQLite persists case state in `.data/credresolve.sqlite`. Set `RESOLVE_DB=:memory:` for an isolated ephemeral session or set `RESOLVE_DB` to a writable mounted path for a persistent installation. `PORT` changes the loopback port. Run behind a trusted local access boundary, as the seeded role switch is intentionally available to anyone at that endpoint. For a classroom evaluation on another computer, run the same command on that machine.
@@ -33,7 +33,7 @@ Live modes send case context to the configured model. Use synthetic content only
 
 For closure, deliver both approved tickets as Ishan in dependency order. Switch to Asha and confirm or reject the result. Rejection restores an engineering task with the requester’s reason. The engineer can also accept a passing collections patch for requester verification.
 
-[Watch the captioned browser walkthrough](docs/credresolve-demo.mp4)
+[Watch the captioned browser walkthrough recorded in offline rehearsal mode](docs/credresolve-demo.mp4)
 
 ### Draft pull request
 
@@ -45,8 +45,8 @@ The default review bundle includes an apply-ready diff, test outcomes and a desc
 npm run check
 npm test
 npm run evaluate -- --mode offline --out docs/evaluation-results.json
-# With a signed-in Codex CLI:
-npm run evaluate -- --mode codex --case scenario-3
+# Confirm all five mandatory scenarios use the application's default provider:
+npm run evaluate -- --mode default --case scenario-1,scenario-2,scenario-3,scenario-4,scenario-5
 ```
 
 The evaluator drives the HTTP endpoints and records inputs, relevant results, pass/fail rubrics, elapsed times and provider mode. The sandbox tests use independent expected values and execute against the candidate rules. For the live discussion, edit a policy fixture, explain the changed finding, then modify the guard in `src/agent.mjs` and run the corresponding tests. Use the [evaluation notes](docs/EVALUATION.md), [architecture and decision log](docs/ARCHITECTURE.md) and [known limitations](docs/LIMITATIONS.md) for the expected behavior and trade-offs.

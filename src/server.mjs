@@ -50,7 +50,7 @@ function visible(item) {
 const fingerprint = input => createHash('sha256').update(JSON.stringify(input)).digest('hex');
 
 export function createApp(options = {}) {
-  const mode = options.mode || 'offline';
+  const mode = options.mode || process.env.RESOLVE_MODE || 'codex';
   check(['offline', 'openai', 'codex'].includes(mode), 400, 'Unknown decision provider.');
   const decide = options.decide || decisionProvider(mode);
   const timeoutMs = options.modelTimeoutMs ?? options.timeoutMs ?? (mode === 'codex' ? 35_000 : 15_000);
@@ -181,7 +181,7 @@ export function createApp(options = {}) {
     });
   });
   return {
-    server, store,
+    server, store, mode,
     async close() {
       if (closed) return;
       closed = true;
@@ -194,13 +194,12 @@ export function createApp(options = {}) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const dbPath = process.env.RESOLVE_DB || '.data/credresolve.sqlite';
   if (dbPath !== ':memory:') await mkdir(dirname(dbPath), { recursive: true });
-  const mode = process.env.RESOLVE_MODE || 'offline';
   const pullRequestTarget = process.env.RESOLVE_GITHUB_REPOSITORY && process.env.RESOLVE_GITHUB_TOKEN ? {
     repository: process.env.RESOLVE_GITHUB_REPOSITORY, base: process.env.RESOLVE_GITHUB_BASE,
     token: process.env.RESOLVE_GITHUB_TOKEN
   } : undefined;
-  const app = createApp({ dbPath, mode, pullRequestTarget });
+  const app = createApp({ dbPath, pullRequestTarget });
   const port = Number(process.env.PORT || 3400);
-  app.server.listen(port, '127.0.0.1', () => console.log('CredResolve (' + mode + ') http://127.0.0.1:' + app.server.address().port));
+  app.server.listen(port, '127.0.0.1', () => console.log('CredResolve (' + app.mode + ') http://127.0.0.1:' + app.server.address().port));
   for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, async () => { await app.close(); });
 }

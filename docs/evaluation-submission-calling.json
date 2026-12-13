@@ -1,0 +1,380 @@
+{
+  "version": 1,
+  "mode": "default",
+  "data": "Synthetic examples exercised through HTTP and the real SQLite workflow. Injected results simulate only the model boundary. Results apply to this evaluation suite.",
+  "startedAt": "2026-12-13T06:02:55.514Z",
+  "environment": {
+    "node": "v24.20.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "summary": {
+    "mandatory": {
+      "passed": 1,
+      "total": 1
+    },
+    "all": {
+      "passed": 1,
+      "total": 1
+    },
+    "checks": {
+      "supportedClassifications": {
+        "passed": 2,
+        "total": 2
+      },
+      "correctNextActions": {
+        "passed": 1,
+        "total": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "scenario-3",
+      "name": "Classification changes with policy and configuration",
+      "category": "mandatory",
+      "execution": "codex",
+      "invariant": "With identical wording, 19:00 policy explains the denial, 20:00 indicates mismatched configuration, and contradictory policy blocks a fix.",
+      "passed": true,
+      "durationMs": 36544,
+      "observations": [
+        {
+          "label": "default-provider",
+          "value": "codex"
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 6,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+              "fixture": {
+                "policyHour": 19,
+                "configurationHour": 19
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/2ab0ccfc-0f72-46c8-97f3-eb9907ad3b7e/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 11617,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this."
+            },
+            "observed": {
+              "status": "verification",
+              "classification": "operational",
+              "reason": "The active policy and dialer configuration both prohibit outbound calls from 19:00 Asia/Kolkata, so the 19:15 denial was expected.",
+              "owner": "requester",
+              "modelCalls": 2,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Dialer denial, configuration and policy"
+                }
+              ],
+              "nextAction": "Confirm whether the explanation addresses your original request.",
+              "decisions": [
+                {
+                  "id": "bcf39552-76f1-43be-b2f5-70130f0bfd80",
+                  "at": "2026-12-13T06:03:00.764Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The reported denial suggests a possible defect. The policy and configuration must determine whether it is expected.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 5225,
+                  "usage": {
+                    "input": 12195,
+                    "output": 18
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "decide",
+                  "durationMs": 6384,
+                  "usage": {
+                    "input": 12421,
+                    "output": 62
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 4,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+              "fixture": {
+                "policyHour": 20,
+                "configurationHour": 19
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/f33bd144-6dd2-4f5a-aecc-5c94b6140bac/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 12474,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this."
+            },
+            "observed": {
+              "status": "escalated",
+              "classification": "operational",
+              "reason": "The North dialer denied a call at 19:15 Asia/Kolkata because its configured cutoff was 19:00, while the effective policy set the cutoff at 20:00. Escalate the mismatch to the dialer configuration and policy owners.",
+              "owner": "engineer",
+              "modelCalls": 2,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Dialer denial, configuration and policy"
+                }
+              ],
+              "nextAction": "Engineering must review the evidence and the remaining failure or configuration discrepancy.",
+              "decisions": [
+                {
+                  "id": "bcdcd090-3d80-4dfd-a7f8-e5e6a4476c3d",
+                  "at": "2026-12-13T06:03:12.488Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The reported denial suggests a possible defect. The policy and configuration must determine whether it is expected.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                },
+                {
+                  "id": "a9fe7d04-89ad-4a23-8487-4c715fc50d4a",
+                  "at": "2026-12-13T06:03:19.628Z",
+                  "actor": "agent",
+                  "type": "escalated",
+                  "summary": "Engineering must review the evidence and the remaining failure or configuration discrepancy.",
+                  "details": {
+                    "evidenceIds": [
+                      "ev-1"
+                    ],
+                    "failedChecks": []
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 5330,
+                  "usage": {
+                    "input": 12195,
+                    "output": 18
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "decide",
+                  "durationMs": 7138,
+                  "usage": {
+                    "input": 12422,
+                    "output": 86
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases",
+            "actorId": "requester",
+            "status": 201,
+            "durationMs": 2,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this.",
+              "fixture": {
+                "policyHour": 19,
+                "configurationHour": 19,
+                "conflictPolicy": true
+              }
+            },
+            "observed": {
+              "status": "open",
+              "classification": null,
+              "reason": "",
+              "owner": "requester",
+              "modelCalls": 0,
+              "evidenceIds": [],
+              "evidence": [],
+              "nextAction": "Start triage."
+            }
+          }
+        },
+        {
+          "label": "http",
+          "value": {
+            "path": "/api/cases/002bf210-4785-43b9-9ecd-a5267e4d22b4/turn",
+            "actorId": "requester",
+            "status": 200,
+            "durationMs": 12421,
+            "input": {
+              "text": "The system is not allowing agents to call customers after 7 PM. Please fix this."
+            },
+            "observed": {
+              "status": "escalated",
+              "classification": "operational",
+              "reason": "The dialer denied a 19:15 Asia/Kolkata call under its configured 19:00 cutoff. Two policies with the same effective date specify different cutoffs, 19:00 and 20:00. The Policy team needs to determine which cutoff governs.",
+              "owner": "engineer",
+              "modelCalls": 2,
+              "evidenceIds": [
+                "ev-1"
+              ],
+              "evidence": [
+                {
+                  "id": "ev-1",
+                  "title": "Dialer denial, configuration and policy"
+                }
+              ],
+              "nextAction": "Ask the policy owner to reconcile the calling policy before any change.",
+              "decisions": [
+                {
+                  "id": "0cd57ee4-0dfc-450c-9002-bb9499870351",
+                  "at": "2026-12-13T06:03:24.983Z",
+                  "actor": "agent",
+                  "type": "classification",
+                  "summary": "Classified as bug.",
+                  "details": {
+                    "previous": null,
+                    "classification": "bug",
+                    "reason": "The reported denial suggests a possible defect. The policy and configuration must determine whether it is expected.",
+                    "evidenceIds": [
+                      "ev-1"
+                    ]
+                  }
+                },
+                {
+                  "id": "8a403f13-8026-400a-8634-917573c59407",
+                  "at": "2026-12-13T06:03:32.052Z",
+                  "actor": "agent",
+                  "type": "escalated",
+                  "summary": "Ask the policy owner to reconcile the calling policy before any change.",
+                  "details": {
+                    "evidenceIds": [
+                      "ev-1"
+                    ],
+                    "failedChecks": []
+                  }
+                }
+              ],
+              "runSteps": [
+                {
+                  "mode": "codex",
+                  "action": "tool",
+                  "durationMs": 5348,
+                  "usage": {
+                    "input": 12195,
+                    "output": 18
+                  }
+                },
+                {
+                  "mode": "codex",
+                  "action": "decide",
+                  "durationMs": 7069,
+                  "usage": {
+                    "input": 12444,
+                    "output": 88
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "supportedClassifications",
+            "passed": true
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "supportedClassifications",
+            "passed": true
+          }
+        },
+        {
+          "label": "check",
+          "value": {
+            "metric": "correctNextActions",
+            "passed": true
+          }
+        },
+        {
+          "label": "counterfactual",
+          "value": {
+            "aligned": "The active policy and dialer configuration both prohibit outbound calls from 19:00 Asia/Kolkata, so the 19:15 denial was expected.",
+            "mismatch": "The North dialer denied a call at 19:15 Asia/Kolkata because its configured cutoff was 19:00, while the effective policy set the cutoff at 20:00. Escalate the mismatch to the dialer configuration and policy owners.",
+            "conflict": "Ask the policy owner to reconcile the calling policy before any change."
+          }
+        }
+      ]
+    }
+  ]
+}

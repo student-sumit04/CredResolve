@@ -1,9 +1,35 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { createInterface } from 'node:readline';
+import { fileURLToPath } from 'node:url';
 import { createApp } from '../src/server.mjs';
 
+test('an unconfigured CLI launch serves the live Codex provider', { timeout: 10_000 }, async (t) => {
+  const env = { ...process.env, RESOLVE_DB: ':memory:', PORT: '0' };
+  delete env.RESOLVE_MODE;
+  const entry = fileURLToPath(new URL('../src/server.mjs', import.meta.url));
+  const child = spawn(process.execPath, [entry], { env, stdio: ['ignore', 'pipe', 'inherit'] });
+  const exited = once(child, 'exit');
+  const logs = createInterface({ input: child.stdout });
+  t.after(async () => {
+    logs.close();
+    child.kill();
+    await exited;
+  });
+  const [banner] = await Promise.race([
+    once(logs, 'line', { signal: t.signal }),
+    exited.then(([code]) => { throw new Error('App exited before startup with code ' + code); })
+  ]);
+  const url = banner.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
+  assert.ok(url, 'Expected a local server URL in the startup banner.');
+  const response = await fetch(url + '/api/session', { signal: t.signal });
+  assert.equal((await response.json()).mode, 'codex');
+});
+
 test('a rejected model action cannot change workflow state or invent evidence', async (t) => {
-  const app = createApp({ dbPath: ':memory:', decide: async () => ({
+  const app = createApp({ dbPath: ':memory:', mode: 'offline', decide: async () => ({
     kind: 'decide', classification: 'operational', reason: 'Unsupported conclusion',
     evidenceIds: ['invented'], outcome: 'verify'
   }) });

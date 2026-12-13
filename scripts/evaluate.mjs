@@ -7,7 +7,7 @@ import { once } from 'node:events';
 import { createApp } from '../src/server.mjs';
 
 const REPORT_VERSION = 1;
-const MODES = new Set(['offline', 'openai', 'codex']);
+const MODES = new Set(['default', 'offline', 'openai', 'codex']);
 const METRIC_LABELS = {
   contextualQuestions: 'Contextual clarification',
   supportedClassifications: 'Classifications backed by verified evidence',
@@ -47,11 +47,17 @@ export async function createEvaluationEnvironment({ mode, filename, observe = ()
   let sessions = new Map();
 
   async function start(decide, modelTimeoutMs) {
-    app = createApp({ dbPath: filename, mode, decide, modelTimeoutMs });
+    app = createApp({ dbPath: filename, mode: mode === 'default' ? undefined : mode, decide, modelTimeoutMs });
     app.server.listen(0, '127.0.0.1');
     await once(app.server, 'listening');
     baseUrl = `http://127.0.0.1:${app.server.address().port}`;
     sessions = new Map();
+    if (mode === 'default') {
+      const response = await fetch(baseUrl + '/api/session');
+      const session = await response.json();
+      assert.equal(session.mode, 'codex', 'Default verification requires Codex. Unset RESOLVE_MODE before running it.');
+      observe('default-provider', session.mode);
+    }
   }
 
   async function close() {
@@ -252,7 +258,7 @@ export const evaluationScenarios = [
       }
       check('correctNextActions', () => {
         assert.match(aligned.reason, /intentional|compliance|policy|matches/i);
-        assert.match(mismatch.reason, /configuration|mismatch|earlier/i);
+        assert.match(mismatch.reason, /configur|mismatch|earlier/i);
         assert.notEqual(aligned.reason, mismatch.reason, 'Evidence change did not revise the recommendation');
         assert.equal(aligned.status, 'verification');
         assert.equal(mismatch.status, 'escalated');
@@ -571,6 +577,11 @@ export async function runEvaluation({
           observe,
         });
         await scenario.run(environment);
+        if (mode === 'default' && category === 'mandatory') {
+          assert.ok(observations.some(({ label, value }) => label === 'http' &&
+            value.observed?.runSteps?.some(step => step.mode === 'codex' && step.usage?.output > 0)),
+          'No completed live Codex decision with reported token usage was observed.');
+        }
       } catch (reason) {
         error = reason instanceof Error ? reason.message : String(reason);
       } finally {
@@ -585,7 +596,7 @@ export async function runEvaluation({
         id,
         name,
         category,
-        execution: providerBoundary ?? mode,
+        execution: providerBoundary ?? (mode === 'default' ? 'codex' : mode),
         invariant,
         passed: !error,
         durationMs: Math.round(performance.now() - start),
@@ -617,7 +628,7 @@ export async function runEvaluation({
 async function main(args) {
   const allowed = new Set(['--mode', '--out', '--case']);
   if (args.length % 2 || args.some((arg, index) => index % 2 === 0 && !allowed.has(arg))) {
-    throw new Error('Usage: node scripts/evaluate.mjs [--mode offline|openai|codex] [--case <id[,id...]>] [--out <json-file>]');
+    throw new Error('Usage: node scripts/evaluate.mjs [--mode default|offline|openai|codex] [--case <id[,id...]>] [--out <json-file>]');
   }
   const options = Object.fromEntries(args.flatMap((arg, index) => index % 2 === 0 ? [[arg, args[index + 1]]] : []));
   const mode = options['--mode'] || 'offline';
