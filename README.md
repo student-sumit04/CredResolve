@@ -1,62 +1,76 @@
 # CredResolve
 
-CredResolve is a local AI product and engineering workspace for operations requests. It gathers missing context, investigates authorized synthetic data, and routes the outcome through engineering review or stakeholder approval. The case stays open until the requester verifies the outcome.
+CredResolve helps operations teams turn vague requests into decisions backed by evidence. It asks for missing context, investigates a synthetic business sandbox, tests a bounded repair or drafts product requirements, and routes the result through human review and requester verification.
 
-![Resolve workspace with the request form and five demo scenarios](docs/workspace.png)
+[Watch the 2:42 narrated demo](docs/credresolve-demo.mp4) · [Run the five scenarios](DEMO-PLAN.md) · [Inspect the evaluation results](docs/EVALUATION.md)
 
-## Run it
+## Setup
 
-Requires Node.js 24.20.0, a browser, network access and a signed-in Codex CLI available on your PATH. Check the CLI with `codex login status`. If needed, run `codex login`. The application itself has no package installation step.
+Use Node.js 24 with npm and a browser. The project was verified with Node.js 24.20.0. The application has no npm dependencies to install.
+
+Run the app from the directory that contains `package.json`:
 
 ```sh
 npm start
 ```
 
-Open [localhost:3400](http://127.0.0.1:3400) and check that the header says **Live model**. Select a scenario in **Demo scenarios** and submit it. The switcher provides five synthetic accounts. Asha files and verifies cases, Mira approves PRDs, Dev supplies a second stakeholder perspective, and Ishan reviews candidates and updates tickets. **Other workspace** demonstrates tenant isolation. Choose **New case** to reset the settings without clearing history.
+Open [http://127.0.0.1:3400](http://127.0.0.1:3400). By default, **Live model** uses a signed-in Codex CLI on your PATH. Run `codex login status` to check authentication or `codex login` to sign in. The header indicates the configured mode. A successful case turn confirms that the provider responds.
 
-**Demo guide** in the inbox lists the inputs and roles for all five scenarios. Select **Sandbox settings** below the request to change the data for your next case. Inside a case, **Overview** shows the decision, owner and review actions. Select a source ID to open the underlying record in **Evidence**, or use **Activity** for the audit history. On a phone, open **Case details** to see these views. Press `/` to search cases and `Ctrl+Enter` or `⌘+Enter` to send a message.
-
-The default **Live model** runs the Codex CLI for each decision. You can set `CODEX_MODEL` to select a model available to your account. To use the OpenAI API instead, copy `.env.example` to `.env` and set `RESOLVE_MODE=openai` and `OPENAI_API_KEY`. Model errors keep the case open for retry.
-
-```sh
-# Optional offline rehearsal
-RESOLVE_MODE=offline npm start
-```
-
-Live modes send case context to the configured model. Use synthetic content only. SQLite persists case state in `.data/credresolve.sqlite`. Set `RESOLVE_DB=:memory:` for an isolated ephemeral session or set `RESOLVE_DB` to a writable mounted path for a persistent installation. `PORT` changes the loopback port. Run behind a trusted local access boundary, as the seeded role switch is intentionally available to anyone at that endpoint. For a classroom evaluation on another computer, run the same command on that machine.
-
-## Demonstrations
-
-| Scenario | Steps and expected result |
+| Mode | Setup |
 |---|---|
-| 1. Ambiguous dashboard defect | Pick **Dashboard numbers**. Reply with North, 2026-12-12 and the payments ledger. Inspect the ₹1,300 dashboard result against the ₹800 ledger total, then open the passing candidate and tests. |
-| 2. Ambiguous productivity request | Pick **Agent productivity**. Explain that operations agents spend 10 minutes on after-call notes, the target is 5 minutes, and manual review is required. Inspect the PRD and its open questions. |
-| 3. Incorrect initial classification | Pick **7 PM calling restriction**. Run the complaint with policy and config at 19:00. If asked for scope, report that the denial occurred on 2026-12-12 at 19:15 Asia/Kolkata. Start a fresh case and change policy alone to 20:00. Compare the proposed next action and evidence. Missing or conflicting policy calls for a human review. |
-| 4. Conflicting stakeholders | Choose **Stakeholder conflict**, pick the product case from scenario 2, and use **Switch to Dev Shah**. Send the prefilled requirement and inspect the pending change. Switch to Mira, resolve the conflict, and approve the new revision to create tickets. |
-| 5. Failed autonomous resolution | Pick **Failed autonomous fix**. Provide the same team, date and ledger context as scenario 1. Reproduce the discrepancy, then inspect the injected incomplete candidate and the missing payment identity in a separate validation fixture. Real failed assertions trigger engineering escalation. |
+| Default live model | Sign in to the Codex CLI and run `npm start`. Set `CODEX_MODEL` to override the CLI model selection if needed. |
+| OpenAI API | Copy `.env.example` to `.env`. Set `RESOLVE_MODE=openai` and `OPENAI_API_KEY` in that file, then run `npm start`. Optionally set `OPENAI_MODEL`. |
+| Offline rehearsal | Run `RESOLVE_MODE=offline RESOLVE_DB=:memory: npm start` in a POSIX shell. The header shows **Local reasoning**, and all five scenarios work without model credentials. |
 
-For closure, deliver both approved tickets as Ishan in dependency order. Switch to Asha and confirm or reject the result. Rejection restores an engineering task with the requester’s reason. For a passing collections patch, Ishan can select **Accept tested patch**. If Asha reopens it, Ishan can select **Investigate rejected patch**. The previous patch and rejection remain visible in **Previous patch reviews**. Repeating the same patch cannot send it for verification again.
+Live modes send case context to the selected provider. Use synthetic data. The server binds to loopback for evaluation on a trusted machine. The role switcher provides seeded demo identities. For Windows PowerShell, set the offline environment variables with `$env:RESOLVE_MODE = 'offline'` and `$env:RESOLVE_DB = ':memory:'` before running `npm start`.
 
-Evidence must match the case before it can support resolution. The sandbox checks the reported team and date for collection records and historical duplicates, and checks the time of a dialer denial against its log. A PRD baseline quotes the reported current measurement and identifies its source. If no supported baseline is available, the draft labels it unknown.
+By default SQLite saves cases to `.data/credresolve.sqlite`. Set `RESOLVE_DB` to a writable path to keep a separate persistent workspace, or use `:memory:` for a fresh workspace at each start. Set `PORT` to choose another loopback port. Stop the server with Ctrl+C.
 
-[Watch the narrated and captioned walkthrough of all five scenarios](docs/credresolve-demo.mp4). The recording uses the offline engine and synthetic records. It follows the dashboard case through requester sign-off and shows both failed attempts before the engineering handoff.
+## Demo
 
-### Draft pull request
+On the home screen, choose a case under **Demo scenarios**. **Overview** shows the decision and next action, **Evidence** opens the supporting records, and **Activity** shows the audit trail. Choose **New case** to reset the current sandbox settings. Existing cases stay in the inbox.
 
-The default review bundle includes an apply-ready diff, test outcomes and a description. For a real draft PR, first seed an authorized GitHub sandbox repository with this project's `sandbox/collections.rules.json` on the base branch. Configure the optional settings in `.env.example` with a token scoped to that repository, with Contents and Pull requests write permissions. Restart, generate a passing candidate, switch to Ishan and confirm the displayed target. The application rechecks the candidate, verifies the base rules, commits only those rules to a case-specific branch and opens a draft. It can reconcile the same branch if a response is lost. Review it in GitHub before merging. The supplied evaluation validates the publisher with a simulated GitHub API. Remote publication requires separate credentials and confirmation.
+| Assignment scenario | What to show |
+|---|---|
+| 1. Ambiguous bug | Ask for scope, reconcile ₹1,300 against ₹800, then review the passing patch and verify it as the requester. |
+| 2. Ambiguous requirement | Turn a productivity request into a PRD with an attributed 10-minute baseline, a 5-minute target, manual review and acceptance criteria. |
+| 3. Incorrect initial classification | Compare a policy-aligned denial with a configuration mismatch using the same complaint and different sandbox policy. |
+| 4. Conflicting information | Show both positions, keep the prior agreement visible, resolve the conflict and approve the new version to create linked tickets. |
+| 5. Failed autonomous resolution | Show two failed repair attempts and the handoff to engineering with failed assertions and an open case. |
+
+The [demo runbook](DEMO-PLAN.md) gives exact inputs, role changes, video timestamps and recovery steps. The recording uses synthetic data and offline inference. Live model evidence is available in the [evaluation results](docs/EVALUATION.md).
+
+## Architecture
+
+A Node.js server hosts the browser UI, SQLite workflow, model adapter and sandbox. The model proposes a structured action. The server checks the case scope, evidence and permissions before executing it. The model can request a tool or propose an outcome. The designated people approve requirements, accept patches and close their cases. See the [architecture diagram, workflow and decision log](docs/ARCHITECTURE.md).
+
+The required bug investigation runs entirely in the local sandbox. The passing review includes an apply-ready diff and test results. An optional GitHub adapter can publish a draft after engineering confirms a configured sandbox destination. See [draft pull request setup](docs/ARCHITECTURE.md#optional-github-draft-pull-request) and [known limitations](docs/LIMITATIONS.md).
 
 ## Verify and evaluate
 
 ```sh
 npm run check
 npm test
-npm run evaluate -- --mode offline --out docs/evaluation-results.json
-# Confirm all five mandatory scenarios use the application's default provider:
-npm run evaluate -- --mode default --case scenario-1,scenario-2,scenario-3,scenario-4,scenario-5
+npm run evaluate -- --mode offline --out .data/evaluation-local.json
 ```
 
-Optional browser checks require Playwright with Chromium. Run `node scripts/check-ui.mjs` for offline checks or `node scripts/check-ui.mjs --live` to use the signed-in Codex CLI. Both create isolated in-memory cases. The live checks send synthetic inputs and consume model usage. To load Playwright from an existing installation, set `PLAYWRIGHT_MODULE` to its absolute module entry path.
+The [evaluation guide](docs/EVALUATION.md) explains how to run the live suite, read the reports, and reproduce a malformed model action, fabricated citation, or timeout. The optional [browser checker](scripts/check-ui.mjs) uses Playwright with Chromium. The application and HTTP tests run without it.
 
-The evaluator drives the HTTP endpoints and records inputs, relevant results, pass/fail rubrics, elapsed times and provider mode. The sandbox tests use independent expected values and execute against the candidate rules. For the live discussion, edit a policy fixture, explain the changed finding, then modify the guard in `src/agent.mjs` and run the corresponding tests. Use the [evaluation notes](docs/EVALUATION.md), [architecture and decision log](docs/ARCHITECTURE.md) and [known limitations](docs/LIMITATIONS.md) for the expected behavior and trade-offs.
+## Submission contents
 
-The submission archive includes the source tree and a Git bundle. To inspect the implementation history after extracting the ZIP, run `git clone CredResolve-history.bundle CredResolve-with-history` from the directory containing the bundle.
+| Deliverable in the assignment, page 5 | Location |
+|---|---|
+| Working, deployable application | [Server entry point](src/server.mjs) and [browser UI](public/) for local deployment |
+| Complete source and meaningful Git history | This repository's source tree and commit history |
+| Architecture, design and decision log | [Architecture and decisions](docs/ARCHITECTURE.md) |
+| Sample application or sandbox | [Sandbox implementation](src/sandbox.mjs), [calculation rules](sandbox/collections.rules.json), and the two dashboard paths in the [runbook](DEMO-PLAN.md) |
+| AI evaluation framework, tests and results | [Evaluation guide](docs/EVALUATION.md), [runner](scripts/evaluate.mjs), and [tests](test/) |
+| Setup instructions | [Setup](#setup) and the [configuration example](.env.example) |
+| Short demonstration video | [Narrated MP4](docs/credresolve-demo.mp4) |
+| Known limitations and unresolved problems | [Known limitations](docs/LIMITATIONS.md) |
+
+Clone the repository from its GitHub page, then follow [Setup](#setup) from the repository root. Use `git log --oneline` to inspect the implementation history.
+
+## Screenshot
+
+![Resolve workspace showing the request form and five demo scenarios](docs/workspace.png)

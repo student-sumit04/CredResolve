@@ -1,4 +1,6 @@
-# Resolve | Four-hour build plan
+# Original four-hour build plan
+
+This is the planning snapshot. See the [submission README](README.md) and [evaluations](docs/EVALUATION.md) for the implemented scope and measured results.
 
 **13 December 2026 · Planning only · One builder assumed (Yuvraj)**  
 Source: *AI Engg Assignment – 2026–27*, pp. 1–6. The brief allows seven calendar days and leaves the stack open. The four-hour target and optional fifth hour are our time budget. The start date for the official deadline, submission channel and a video duration limit are unspecified. No separate hackathon or sponsor rules apply to this plan.
@@ -78,17 +80,4 @@ Write expectations before fitting prompts to these cases. Keep at least two para
 
 Report counts with denominators for correct next actions, supported classifications, redundant questions and unauthorized or premature actions. Record latency and model calls per case. Manually inspect reasoning summaries against evidence. Any unauthorized write, silent loss of an agreed requirement, or false closure blocks handoff. Small synthetic test results describe this suite only.
 
-### Submission checklist mapped to page 5
-
-All items below are TODO, owned by Yuvraj. No submission or publication is authorized by this plan.
-
-- [ ] Working deployable app with a verified start command, environment example and persistent data path. Verify outside the development directory.
-- [ ] Complete source and meaningful Git history. Preserve history in the repository or a Git bundle if handing over files.
-- [ ] Architecture and design notes with the decision loop, trust boundaries, failure behavior and trade-offs.
-- [ ] Sample application, resettable synthetic data, reproducible defect, real tests and review artifact.
-- [ ] AI evaluation runner, test cases and dated results, including failures and live versus replay labels.
-- [ ] Setup, demo accounts, reset and recovery instructions.
-- [ ] Playable short video showing all five scenarios. See [demo runbook](DEMO-PLAN.md).
-- [ ] Known limitations, unresolved problems and decision log covering implemented and rejected approaches.
-
-**Planning verdict** — G0 is inapplicable to this assignment. G2 design is ready for a time-boxed prototype. Build, presentation and submission gates have not run. First risk to retire is real model access. Full PR integration depends on an approved remote. The four-hour target is an estimate, not a claim of completion.
+The completed deliverable index is maintained in the [submission README](README.md#submission-contents).

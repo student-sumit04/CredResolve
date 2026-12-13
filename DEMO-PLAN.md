@@ -1,46 +1,36 @@
-# Resolve | Demo and recovery plan
+# CredResolve demo runbook
 
-**Planning draft, 13 December 2026.** Yuvraj presents, operates and handles recovery. The AI Engineering assignment, pp. 4–5, requires five scenarios and a short video. It gives no duration limit. Target 3 minutes of narration with 30 seconds of spare time. Use a local desktop browser at a readable zoom. Version, browser, resolution, inference provider, timings and recording remain to be verified.
+The assignment asks for five scenarios and a short video (pp. 4–5). The supplied brief gives no recording duration limit. The [2:42 narrated MP4](docs/credresolve-demo.mp4) shows a continuous browser session using synthetic records and offline inference. The scenario order is 1, 2, 4, 3, 5 so that the conflict can continue the existing PRD.
 
-**Promise** — an operations user can see the evidence behind a decision, challenge it and verify the outcome. The sample business records are simulated. Label live model runs, seeded replays and recordings distinctly. The examples below are planned checks, not observed results.
+## Before the live discussion
 
-## Preflight
+1. Start the app using [the setup instructions](README.md#setup). If starting a dedicated rehearsal instance, use `RESOLVE_DB=:memory:` and an unused `PORT`. Restarting that instance returns it to an empty inbox.
+2. Confirm the provider badge and start as **Asha Rao**, the requester. Open the MP4 and [evaluation guide](docs/EVALUATION.md) in advance.
+3. Open **Overview**, **Evidence**, and **Activity** as you go. Show the record or test behind each claim, and explain who can perform the next action.
 
-- [ ] Start the exact demo build from the setup instructions. Confirm the synthetic sandbox, seeded users and role boundaries. Keep the server logs, credentials and personal data off screen.
-- [ ] Load a fresh demo session with the 19:00 policy, unchanged calculator, no approvals and no existing tickets. Check the live model, offline replay and a local recording separately.
-- [ ] Open the three case entry points and a saved checkpoint for each. Confirm that sample buttons only populate inputs and do not select decisions. Verify labels, focus, contrast and legibility.
-- [ ] Run the complete flow with new wording before recording. If latency requires editing, label time cuts and retain the original run log.
+## Five scenarios
 
-## Operator script
-
-| Time | Say and do | Proceed when visible | If blocked |
-|---|---|---|---|
-| 0:00–0:30 | “An agent says calls fail after 7 PM. Should engineering change anything?” Submit the exact calling complaint from [the plan](PLAN.md). Open the denial event, local policy and configuration. | The current restriction explains the denial. The case shows the revised classification, evidence and no patch. | F1 or F2 |
-| 0:30–0:50 | “I'll keep the complaint identical and change just the policy.” Set the fictional cutoff in the policy to 20:00, leave configuration at 19:00 and rerun in a fresh case. | The recommendation changes to configuration review. Neither case silently changes the dialer. | F2 or F3 |
-| 0:50–1:15 | “The dashboard looks wrong. We need to know which records we're comparing.” Submit the dashboard complaint, supply team and date, then inspect the totals and source. | The read tools reproduce ₹1,300 against ₹800 in unique successful payments. | F1 or F3 |
-| 1:15–1:50 | “I'm injecting an incomplete fix. Watch what the tests catch.” Show the failed assertion at ₹1,100, then the revised candidate. Open the unresolved missing-ID case as a separate checkpoint. | The corrected version passes on complete data and is ready for review. The incomplete-data run remains open with evidence and an engineer handoff after the retry limit. | F2 or F4 |
-| 1:50–2:20 | “A stakeholder wants AI to improve productivity. Which task should change?” Submit the productivity request. Explain that agents spend time writing after-call notes and must review them. Open the PRD. | The draft names the affected users, options, measurable outcome, open questions and testable criteria. An unknown baseline remains open. | F1 or F2 |
-| 2:20–2:45 | “Another stakeholder now wants automatic submission.” Add the second stakeholder's request. Show both decisions, resolve in favor of manual review, approve the new version and create tickets. | Conflict prevents premature approval. The old agreement remains visible. Each ticket links to the approved revision. | F3 |
-| 2:45–3:00 | “Engineering marked this delivered. The requester says the notes still bypass review.” Show the pending check and reject delivery as the requester. | Case reopens with a reason, an owner and preserved history. | F3 or F4 |
-
-## Fallbacks and reset
-
-| ID | Trigger and action | Presenter wording |
+| Scenario and video time | Operator steps | Checkpoint |
 |---|---|---|
-| F1 | Model unavailable, offline, quota error or no response in 15 seconds. Switch to the labeled local replay of the same case. Keep real local tool checks enabled. | “I'm replaying a saved model response. The evidence and tests still run locally.” |
-| F2 | Invalid action or unsupported claim after one correction. Show the rejected decision and open the verified checkpoint. | “The system blocked that response. This saved run shows the expected path.” |
-| F3 | Wrong state, stale browser or missing session. Select the correct seeded account and open the named checkpoint. | “I'm resuming from a saved demo case.” |
-| F4 | Server or test runner unavailable. Show a previously captured, verified recording with the matching test report. If neither exists, disclose the missing proof. | “This is a recording from the tested build.” |
+| **1. Dashboard numbers** · 0:05 | Choose **Dashboard numbers** and submit. After the question, enter `North team, 2026-12-12. I compared it with the payments ledger.` Open the source link, candidate diff and regression results. Switch to **Ishan Patel** and accept the patch. Switch to **Asha Rao** to confirm. | ₹1,300 dashboard / ₹800 unique successes. The patch filters failed events and groups retries by payment ID. Four checks pass. The case reaches **Closed** only on requester confirmation. |
+| **2. Agent productivity** · 0:44 | Choose **Agent productivity**. After clarification, enter `Operations agents spend 10 minutes per case writing after-call notes. Target 5 minutes. Manual review is required before submission.` Open **Read current requirements**. Keep the case for scenario 4. | **Awaiting approval**. The PRD attributes the 10-minute baseline to Asha, lists a 5-minute target, and keeps manual review. Inspect alternatives, acceptance criteria and open questions. |
+| **4. Stakeholder conflict** · 1:06 | On the same case, choose **Scenarios → Stakeholder conflict**, switch to **Dev Shah**, and send the prefilled proposal for automatic submission. Switch to **Mira Singh**. Resolve the conflict, choose **Keep previous agreement**, enter a reason and approve the new version. | **Conflict open** before resolution. Previous and proposed wording remain visible. Approval creates two engineering tickets with a dependency. |
+| **3. 7 PM calling restriction** · 1:35 | As Asha, create a fresh case and choose **7 PM calling restriction**. If asked for scope, enter `The denial occurred on 2026-12-12 at 19:15 Asia/Kolkata.` Repeat in a new case with only the **policy cutoff** changed to 20:00 in **Sandbox settings**. | At 19:00/19:00 the denial is expected and awaits requester verification. At 20:00/19:00 the same report becomes a configuration discrepancy and is escalated. No patch is proposed. |
+| **5. Failed autonomous fix** · 2:03 | Create a new case and choose **Failed autonomous fix**. Submit and give the same scope as scenario 1. Open **Evidence** and expand both failed candidate records, then show **Activity**. | The incomplete first fix still counts a retry and returns ₹1,100. The revised fix still fails the missing payment identity assertion. The case stays **Escalated** with Ishan as owner. |
 
-**Reset** — create a new demo-only session from the versioned fixtures between runs. Confirm 19:00 policy, ₹1,300 broken total, zero tickets and no approvals. Preserve prior evidence and all non-demo data. If reset fails, open a separate fresh demo database and rerun preflight.
+## Live evaluation exercises
 
-## Rehearsal log
+- **Unseen request.** Submit `Several Nairobi agents got no WhatsApp delivery receipts this morning.` Look for a useful clarification or grounded triage. The app has no live WhatsApp integration.
+- **Incorrect model output.** Run `npm run evaluate -- --mode offline --case malformed-model,fabricated-evidence,model-timeout`. These exercises inject responses at the model boundary. Show the rejection or timeout and the preserved case in the JSON report by appending `--out .data/failure-demo.json`.
+- **Edit a core workflow.** In a scratch checkout, open `updateTicket` in [the workflow module](src/workflow.mjs). Add a check that requires an acceptance note before a ticket can be marked delivered. Extend the `requester-verification` case in [the evaluator](scripts/evaluate.mjs) to assert that a delivery without a note returns HTTP 400 and leaves the ticket in progress. Run `npm run evaluate -- --mode offline --case requester-verification` and explain why the check sits in the server workflow.
+- **Show recovery after delivery.** Complete the approved tickets in dependency order as Ishan. Switch to Asha and reopen with a reason, then inspect the restored work and the **Activity** trail.
 
-| Run | Environment, date and version | Time | Failure and recovery | Result / evidence |
-|---|---|---|---|---|
-| Cold start + primary 1 | Pending | — | — | Not run |
-| Reset + primary 2 | Pending | — | — | Not run |
-| Reset + primary 3 | Pending | — | — | Not run |
-| Offline and F1–F4 | Pending | — | — | Not run |
+## If the live provider stalls
 
-**Demo readiness is unverified.** Record three consecutive timed successes, test each recovery route, check the recording with sound and verify that claims match the recorded build. Do not present replay output as live model performance.
+The app caps a turn at about 75 seconds. If setup, model access or venue connectivity fails, start a second offline rehearsal on another port:
+
+```sh
+PORT=3402 RESOLVE_MODE=offline RESOLVE_DB=:memory: npm start
+```
+
+Open [http://127.0.0.1:3402](http://127.0.0.1:3402) and tell the evaluator you are using the local decision engine on the same fixtures. If the server cannot start, play the [recording](docs/credresolve-demo.mp4). For evidence of live inference, use the [recorded live evaluation](docs/EVALUATION.md).
