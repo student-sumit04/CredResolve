@@ -8,7 +8,7 @@ export async function exportDemoMp4(browser, webmPath, output) {
     const page = await context.newPage();
     await page.setContent('<input type="file"><video muted playsinline></video>');
     await page.locator('input').setInputFiles(webmPath);
-    const downloadPromise = page.waitForEvent('download', { timeout: 180_000 });
+    const downloadPromise = page.waitForEvent('download', { timeout: 360_000 });
     const input = await page.evaluate(async () => {
       const media = document.querySelector('video');
       media.src = URL.createObjectURL(document.querySelector('input').files[0]);
